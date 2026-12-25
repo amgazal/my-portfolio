@@ -84,7 +84,8 @@
           </div>
           <p class="visually-hidden" id="relay-live" aria-live="polite"></p>
           <p class="after">This is a small model of the real thing. When I tested Relay itself, I killed workers partway through 10,003 jobs. 10,002 finished, and the last one was a job I’d set up to fail.</p>
-          <div class="links"><a href="https://github.com/amgazal/relay-queue" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Test results</a></div>
+          <p class="after">Jobs can also depend on each other now, up to 100 in one workflow. If one fails, only the jobs waiting on it stop. And because the database wakes workers up instead of being asked over and over, a new job gets picked up in about 2 ms, down from 119 on the same test machine.</p>
+          <div class="links"><a href="https://github.com/amgazal/relay-queue" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Test results</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/WORKFLOWS.md" target="_blank" rel="noopener noreferrer">How workflows work</a></div>
         </article>
 
         <article class="project" id="resolve">
@@ -92,6 +93,7 @@
             <h3>Resolve</h3>
             <p>I built Resolve after seeing how often getting technical help starts with the same problem: explaining what went wrong.</p>
             <p>It asks one question at a time and suggests fixes. If nothing works, a technician gets the whole history, so nobody has to explain it twice.</p>
+            <p>It can check your device for you and move the steps to your phone, for when the fix means turning off your Wi-Fi. If several people report the same thing, it tells IT.</p>
             <p class="stack">React, TypeScript, PostgreSQL, Supabase</p>
             <div class="links"><a href="https://resolve.amgazal.com/" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/amgazal/Resolve" target="_blank" rel="noopener noreferrer">Code</a></div>
           </div>
@@ -114,6 +116,7 @@
             <h3>Layer</h3>
             <p>I started Layer after realizing that the temperature alone doesn’t always tell you what the weather will actually feel like.</p>
             <p>You tell it whether you usually run cold or warm and what you’re heading out to do, and it tells you what to wear. Rate it later and it adjusts.</p>
+            <p>It started out just for Cornell. It now covers about 3,100 colleges across the US, and shows how the day changes hour by hour so you can pick when to go.</p>
             <p class="stack">React, JavaScript, PostgreSQL, Supabase</p>
             <div class="links"><a href="https://layer.amgazal.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/Layer" target="_blank" rel="noopener noreferrer">Code</a></div>
           </div>
