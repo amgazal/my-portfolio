@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Breaks Linux, by Abdallah Gazal</title>
+  <meta name="description" content="Which changes to the Linux kernel come back as bugs, and can you tell on the day?">
+  <link rel="canonical" href="https://amgazal.com/projects/what-breaks-linux/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amgazal.com/projects/what-breaks-linux/">
+  <meta property="og:title" content="What Breaks Linux, by Abdallah Gazal">
+  <meta property="og:description" content="I followed 954,000 changes to the Linux kernel to see which ones needed fixing.">
+  <meta property="og:image" content="https://amgazal.com/og-image.jpg">
+  <meta property="og:image:alt" content="Hi, I’m Abdallah. I build software around the people using it.">
+  <meta property="og:site_name" content="Abdallah Gazal Portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Abdallah Gazal">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply preference before paint; storage may be unavailable in private contexts.
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('portfolio-theme'); } catch (_) {}
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
+  <link rel="stylesheet" href="/projects/beyond-the-crowds/analysis.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="/">Abdallah Gazal</a>
+      <nav aria-label="Main navigation">
+        <a href="#rates">Rates</a>
+        <a href="#risk">Risk</a>
+        <a href="#change">2026</a>
+        <a href="#notes">Notes</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" hidden>Dark mode</button>
+    </div>
+  </header>
+      <main id="main" tabindex="-1" class="analysis-main wrap">
+        <header class="analysis-intro">
+          <a class="back-link" href="/#kernel">Back to all projects</a>
+          <h1>What Breaks Linux</h1>
+          <p class="analysis-deck">Which changes come back as bugs, and could you tell on the day?</p>
+          <p>Linux is built by thousands of people sending in small changes. When one turns out to be wrong, the person who fixes it usually writes down which change caused it. That makes the project’s history a record of its own mistakes.</p>
+          <p>My job queue, <a href="/#relay">Relay</a>, is built on the idea that things fail. This looks at failure on a much larger scale, by following 954,127 changes merged since 2015.</p>
+          <div class="project-links"><a href="https://github.com/amgazal/my-portfolio/tree/main/projects/what-breaks-linux/analysis" target="_blank" rel="noopener noreferrer">View the code</a><a href="https://github.com/amgazal/my-portfolio/tree/main/projects/what-breaks-linux/analysis/reports" target="_blank" rel="noopener noreferrer">All the results</a></div>
+        </header>
+        <section id="rates" aria-labelledby="rates-title">
+          <h2 id="rates-title">About 7 in 100 need a fix within a year</h2>
+          <p>That rate has stayed between 6.3% and 7.6% for changes merged from 2020 to 2025. Size makes the biggest difference.</p>
+          <section class="table-scroll" aria-label="Fix rate by size" tabindex="0"><table><caption>Changes merged from 2020 to 2025</caption><thead><tr><th scope="col">Lines changed</th><th scope="col">Changes</th><th scope="col">Needed a fix within a month</th><th scope="col">Within a year</th></tr></thead><tbody><tr><th scope="row">0 to 3</th><td>100,311</td><td>0.6%</td><td>1.7%</td></tr><tr><th scope="row">4 to 10</th><td>119,061</td><td>1.0%</td><td>2.7%</td></tr><tr><th scope="row">11 to 30</th><td>112,441</td><td>1.9%</td><td>5.2%</td></tr><tr><th scope="row">31 to 100</th><td>94,200</td><td>3.6%</td><td>10.2%</td></tr><tr><th scope="row">101 to 300</th><td>38,797</td><td>6.8%</td><td>19.2%</td></tr><tr><th scope="row">301 to 1,000</th><td>12,952</td><td>11.1%</td><td>29.1%</td></tr><tr><th scope="row">More than 1,000</th><td>4,177</td><td>13.7%</td><td>32.5%</td></tr></tbody></table></section>
+          <p>Counting this fairly takes some care. A change merged last month hasn’t had time to go wrong yet, so a plain count makes recent work look better than it is. I used a survival estimate, which counts each change only for as long as it has been watched.</p>
+        </section>
+        <section id="risk" aria-labelledby="risk-title">
+          <h2 id="risk-title">You can tell a good deal on the day</h2>
+          <p>Suppose there’s time to look closely at one change in five. Which ones? The model picks using only what was known when each change was made: its size, who had reviewed it, how much its author had worked on that part before, and how often that part had been breaking.</p>
+          <figure class="analysis-figure">
+            <div class="chart"><!-- risk-chart --><svg viewBox="0 0 860 420" role="img" aria-label="Share of later-fixed changes found in the riskiest fifth, by test year"><line class="chart-grid" x1="72" x2="710" y1="364.0" y2="364.0"/><text class="chart-label" x="62" y="370.0" text-anchor="end">0%</text><line class="chart-grid" x1="72" x2="710" y1="265.7" y2="265.7"/><text class="chart-label" x="62" y="271.7" text-anchor="end">20%</text><line class="chart-grid" x1="72" x2="710" y1="167.4" y2="167.4"/><text class="chart-label" x="62" y="173.4" text-anchor="end">40%</text><line class="chart-grid" x1="72" x2="710" y1="69.1" y2="69.1"/><text class="chart-label" x="62" y="75.1" text-anchor="end">60%</text><text class="chart-label" x="72.0" y="406" text-anchor="middle">2020</text><text class="chart-label" x="199.6" y="406" text-anchor="middle">2021</text><text class="chart-label" x="327.2" y="406" text-anchor="middle">2022</text><text class="chart-label" x="454.8" y="406" text-anchor="middle">2023</text><text class="chart-label" x="582.4" y="406" text-anchor="middle">2024</text><text class="chart-label" x="710.0" y="406" text-anchor="middle">2025</text><path class="line quiet" d="M72.0 265.7 L710.0 265.7"/><text class="end quiet" x="722.0" y="271.7">At random</text><path class="line other" d="M72.0 91.7 L199.6 91.7 L327.2 92.8 L454.8 85.9 L582.4 95.9 L710.0 91.1"/><text class="end other" x="722.0" y="107.1">Size only</text><path class="line main" d="M72.0 72.0 L199.6 81.0 L327.2 77.7 L454.8 70.6 L582.4 71.1 L710.0 71.8"/><text class="end main" x="722.0" y="73.8">Model</text></svg><!-- /risk-chart --></div>
+            <figcaption>Of the changes that later needed a fix, the share found in the riskiest fifth. Each year is predicted by a model that learned only from earlier ones.</figcaption>
+          </figure>
+          <p>Size alone does most of the work, and it’s worth saying so. The rest adds 2 to 5 points, depending on the year. The risks also mean what they say: changes given a 14% chance needed a fix 11% to 14% of the time.</p>
+        </section>
+        <section id="change" aria-labelledby="change-title">
+          <h2 id="change-title">Something changed in 2026</h2>
+          <p>A third of all commits now name a change they’re fixing, up from 19% in 2025. And the bugs are older. The typical one had been there for 2.9 years, against 1.0 the year before.</p>
+          <figure class="analysis-figure">
+            <div class="chart"><!-- tagging-chart --><svg viewBox="0 0 860 420" role="img" aria-label="Share of commits that name a change they fix, 2015 to 2026"><line class="chart-grid" x1="72" x2="710" y1="364.0" y2="364.0"/><text class="chart-label" x="62" y="370.0" text-anchor="end">0%</text><line class="chart-grid" x1="72" x2="710" y1="278.0" y2="278.0"/><text class="chart-label" x="62" y="284.0" text-anchor="end">10%</text><line class="chart-grid" x1="72" x2="710" y1="192.0" y2="192.0"/><text class="chart-label" x="62" y="198.0" text-anchor="end">20%</text><line class="chart-grid" x1="72" x2="710" y1="106.0" y2="106.0"/><text class="chart-label" x="62" y="112.0" text-anchor="end">30%</text><line class="chart-grid" x1="72" x2="710" y1="20.0" y2="20.0"/><text class="chart-label" x="62" y="26.0" text-anchor="end">40%</text><text class="chart-label" x="72.0" y="406" text-anchor="middle">2015</text><text class="chart-label" x="246.0" y="406" text-anchor="middle">2018</text><text class="chart-label" x="420.0" y="406" text-anchor="middle">2021</text><text class="chart-label" x="594.0" y="406" text-anchor="middle">2024</text><text class="chart-label" x="710.0" y="406" text-anchor="middle">2026</text><path class="line main" d="M72.0 326.2 L130.0 297.6 L188.0 267.5 L246.0 256.8 L304.0 234.9 L362.0 231.1 L420.0 217.4 L478.0 208.7 L536.0 222.7 L594.0 201.9 L652.0 204.6 L710.0 84.5"/><text class="end main" x="722.0" y="90.5">32% in 2026</text></svg><!-- /tagging-chart --></div>
+            <figcaption>Share of commits that name a change they fix. The slow climb before 2020 is mostly people getting better at writing it down.</figcaption>
+          </figure>
+          <p>In the same year, 6.9% of commits started carrying a tag that says an AI tool helped, and 10.7% of fixes did. There were almost none before. The timing fits, but most fixes don’t carry the tag, and this data can’t show that one caused the other.</p>
+        </section>
+        <section id="notes" aria-labelledby="notes-title">
+          <h2 id="notes-title">What this can’t tell you</h2>
+          <p>A fix only shows up here if someone found the problem and named its cause. Some bugs are never found, and a part of Linux that looks reliable may just be less tested.</p>
+          <p>These are patterns, not causes. Big changes are risky partly because hard work tends to be big.</p>
+          <p>The records have changed too. In 2015, 14% of commits titled “fix” said what they were fixing. By 2025 it was 63%. Comparing those two years would mostly measure better notes, so I only compare changes from 2020 on.</p>
+          <p class="source-note">Source: the <a href="https://github.com/torvalds/linux" target="_blank" rel="noopener noreferrer">Linux kernel repository</a> up to December 24, 2026. Jenny Guanni Qu’s <a href="https://pebblebed.com/blog/kernel-bugs" target="_blank" rel="noopener noreferrer">study of how long kernel bugs hide</a> came first. It starts from bugs that were found, and this one starts from every change.</p>
+        </section>
+      </main>
+      <footer><div class="wrap">© <span id="footer-year">2026</span> Abdallah Gazal. <a href="/#work">Back to all projects</a></div></footer>
+</body>
+</html>

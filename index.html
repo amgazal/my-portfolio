@@ -51,29 +51,36 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <div class="wrap intro">
-      <div>
-        <h1>Hi, I’m Abdallah.<br>I build software around the people using it.</h1>
-        <p>I’m a software engineer studying Information Science at Cornell, and I work at a campus IT desk. A lot of what I build starts with something I’ve seen confuse people, including me.</p>
-        <div class="actions">
-          <a class="button" href="/Abdallah_Gazal_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-          <a href="mailto:amg526@cornell.edu">Email</a>
-          <a href="https://github.com/amgazal" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/abdallah-m-gazal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <section class="intro" aria-labelledby="hello">
+      <div class="wrap grid">
+        <div class="intro-copy">
+          <h1 id="hello">Hi, I’m Abdallah. I build software around the people using it.</h1>
+          <p class="lead">I’m a software engineer studying Information Science at Cornell, and I work at a campus IT desk. A lot of what I build starts with something I’ve seen confuse people, including me.</p>
+          <div class="actions">
+            <a class="button" href="/Abdallah_Gazal_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            <a href="mailto:amg526@cornell.edu">Email</a>
+            <a href="https://github.com/amgazal" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/abdallah-m-gazal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
         </div>
+        <img src="/assets/portrait.webp" alt="Abdallah Gazal" width="480" height="522">
       </div>
-      <img src="/assets/portrait.webp" alt="Abdallah Gazal" width="480" height="522">
-    </div>
+      <nav class="doors" aria-label="Projects">
+        <a class="door relay" href="#relay"><strong>Relay</strong><span>Keeps work going when a server crashes</span></a>
+        <a class="door resolve" href="#resolve"><strong>Resolve</strong><span>Finds the cause of an IT problem</span></a>
+        <a class="door layer" href="#layer"><strong>Layer</strong><span>Tells you what to wear on campus</span></a>
+        <a class="door kernel" href="#kernel"><strong>What Breaks Linux</strong><span>Which code changes come back as bugs</span></a>
+        <a class="door parks" href="#beyond-the-crowds"><strong>Beyond the Crowds</strong><span>Forecasts for the national parks</span></a>
+      </nav>
+    </section>
 
-    <section id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <h2 id="work-title">Projects</h2>
-
-        <article class="project wide" id="relay">
-          <div class="relay-head">
+    <div id="work" aria-label="Projects" role="group">
+      <section class="room relay" id="relay" aria-labelledby="relay-title">
+        <div class="wrap">
+          <div class="room-head">
             <div>
-              <h3>Relay</h3>
-              <p>A background job queue in Go and PostgreSQL. I built it to handle work reliably even when workers crash. Crash one below and keep an eye on the gap it leaves.</p>
+              <h2 id="relay-title">Relay</h2>
+              <p class="lead">A background job queue in Go and PostgreSQL. I built it to handle work reliably even when workers crash. Crash one below and watch what happens to its job.</p>
             </div>
             <button class="button button-small" id="relay-toggle" type="button" hidden>Pause</button>
           </div>
@@ -83,47 +90,61 @@
             <div class="finished"><p class="board-title">Finished jobs, in order</p><div class="ledger" id="relay-ledger" aria-hidden="true"></div><p class="tally" id="relay-tally"></p></div>
           </div>
           <p class="visually-hidden" id="relay-live" aria-live="polite"></p>
-          <p class="after">This is a small model of the real thing. When I tested Relay itself, I killed workers partway through 10,003 jobs. 10,002 finished, and the last one was a job I’d set up to fail.</p>
-          <p class="after">Jobs can also depend on each other now, up to 100 in one workflow. If one fails, only the jobs waiting on it stop. And because the database wakes workers up instead of being asked over and over, a new job gets picked up in about 2 ms, down from 119 on the same test machine.</p>
-          <div class="links"><a href="https://github.com/amgazal/relay-queue" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Test results</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/WORKFLOWS.md" target="_blank" rel="noopener noreferrer">How workflows work</a></div>
-        </article>
-
-        <article class="project" id="resolve">
-          <div class="project-copy">
-            <h3>Resolve</h3>
-            <p>I built Resolve after seeing how often getting technical help starts with the same problem: explaining what went wrong.</p>
-            <p>It asks one question at a time and suggests fixes. If nothing works, a technician gets the whole history, so nobody has to explain it twice.</p>
-            <p>It can check your device for you and move the steps to your phone, for when the fix means turning off your Wi-Fi. If several people report the same thing, it tells IT.</p>
-            <p class="stack">React, TypeScript, PostgreSQL, Supabase</p>
-            <div class="links"><a href="https://resolve.amgazal.com/" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/amgazal/Resolve" target="_blank" rel="noopener noreferrer">Code</a></div>
+          <div class="notes">
+            <div><h3>It doesn’t lose work</h3><p>I killed workers partway through 10,003 real jobs. 10,002 finished, and the last one was a job I’d set up to fail.</p></div>
+            <div><h3>It’s quick</h3><p>PostgreSQL wakes the workers when there’s something to do. A new job gets picked up in about 2 ms, down from 119 on the same test machine.</p></div>
+            <div><h3>You can use it</h3><p>Start it with one Docker command, then run your own jobs in Node, Python or Go. It’s open source, and Resolve below runs on it.</p></div>
           </div>
-          <div><div class="demo resolve-demo" id="resolve-demo">
+          <div class="links"><a href="https://github.com/amgazal/relay-queue#start" target="_blank" rel="noopener noreferrer">Get started</a><a href="https://github.com/amgazal/relay-queue" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Test results</a></div>
+        </div>
+      </section>
+
+      <section class="room resolve" id="resolve" aria-labelledby="resolve-title">
+        <div class="wrap grid">
+          <div class="copy">
+            <h2 id="resolve-title">Resolve</h2>
+            <p class="lead">Working at an IT desk, I kept seeing help start with the same problem: explaining what went wrong.</p>
+            <p>Resolve asks one question at a time and suggests fixes. If nothing works, a technician gets the whole history, so nobody has to explain it twice.</p>
+            <p>A college or small company can run the whole thing on its own server. Accounts, tickets and background jobs all stay there, with my own job queue doing the work behind it.</p>
+            <p class="stack">React, TypeScript, Node.js, PostgreSQL, Docker</p>
+            <div class="links"><a href="https://resolve.amgazal.com/" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/amgazal/Resolve" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/amgazal/Resolve/blob/main/docs/SELF_HOSTING.md" target="_blank" rel="noopener noreferrer">Run your own</a></div>
+          </div>
+          <div>
+            <div class="demo resolve-demo" id="resolve-demo">
               <div class="ask" id="resolve-ask">
                 <p class="said">“My laptop connects to Wi-Fi but websites won’t load.”</p>
-                <h4 id="resolve-question" tabindex="-1">Does your device show as connected to the network?</h4>
+                <h3 id="resolve-question" tabindex="-1">Does your device show as connected to the network?</h3>
                 <div class="answers" id="resolve-answers"></div>
               </div>
               <div class="handoff">
-                <h4>What the technician would see</h4>
+                <h3>What the technician would see</h3>
                 <dl id="resolve-facts"><div><dt>Reported</dt><dd>Wi-Fi issue</dd></div></dl>
               </div>
             </div>
-            <p class="demo-note">Resolve’s actual Wi-Fi questions. Try answering them.</p></div>
-        </article>
+            <p class="demo-note">These are Resolve’s real Wi-Fi questions. Try answering them.</p>
+          </div>
+        </div>
+      </section>
 
-        <article class="project" id="layer">
-          <div class="project-copy">
-            <h3>Layer</h3>
-            <p>I started Layer after realizing that the temperature alone doesn’t always tell you what the weather will actually feel like.</p>
+      <section class="room layer" id="layer" aria-labelledby="layer-title">
+        <div class="scenes" aria-hidden="true">
+          <img class="scene on" data-scene="northeast-autumn" src="/assets/layer/northeast-autumn.webp" alt="" width="1344" height="838" loading="lazy" decoding="async">
+          <img class="scene" data-scene="midwest-winter" data-src="/assets/layer/midwest-winter.webp" alt="" width="1344" height="885" decoding="async">
+          <img class="scene" data-scene="plains-spring" data-src="/assets/layer/plains-spring.webp" alt="" width="1184" height="887" decoding="async">
+          <img class="scene" data-scene="northwest-summer" data-src="/assets/layer/northwest-summer.webp" alt="" width="1339" height="887" decoding="async">
+          <img class="scene" data-scene="desert" data-src="/assets/layer/desert.webp" alt="" width="1334" height="877" decoding="async">
+        </div>
+        <div class="wrap grid">
+          <div class="copy card">
+            <h2 id="layer-title">Layer</h2>
+            <p class="lead">I started Layer after realizing that the temperature alone doesn’t tell you what the weather will feel like.</p>
             <p>You tell it whether you usually run cold or warm and what you’re heading out to do, and it tells you what to wear. Rate it later and it adjusts.</p>
-            <p>It started out just for Cornell. It now covers about 3,100 colleges across the US, and shows how the day changes hour by hour so you can pick when to go.</p>
+            <p>It started out just for Cornell and now covers about 3,100 colleges across the US, each with scenery from its own region and season.</p>
             <p class="stack">React, JavaScript, PostgreSQL, Supabase</p>
             <div class="links"><a href="https://layer.amgazal.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/Layer" target="_blank" rel="noopener noreferrer">Code</a></div>
           </div>
-          <div><div class="demo layer-demo" id="layer-demo">
-              <img class="scene on" data-scene="cloudy" src="/assets/layer/cloudy.webp" alt="" width="1100" height="900" loading="lazy" decoding="async">
-              <img class="scene" data-scene="clear" data-src="/assets/layer/clear.webp" alt="" width="1100" height="900" decoding="async">
-              <img class="scene" data-scene="snow" data-src="/assets/layer/snow.webp" alt="" width="1100" height="900" decoding="async">
+          <div>
+            <div class="layer-demo" id="layer-demo">
               <form class="pane" id="layer-form">
                 <label class="range-label" for="layer-temp">Feels like <output id="layer-temp-out" for="layer-temp">50°F</output></label>
                 <input id="layer-temp" type="range" min="10" max="95" value="50">
@@ -144,18 +165,49 @@
                 <ul id="layer-items"><li>Long sleeve or sweater</li><li>A real jacket</li></ul>
               </div>
             </div>
-            <p class="demo-note">A cut-down version. The real one also looks at wind, rain, sun and how long you’ll be out.</p></div>
-        </article>
+            <p class="scene-credit" id="layer-credit"></p>
+          </div>
+        </div>
+      </section>
 
-        <article class="project" id="beyond-the-crowds">
-          <div class="project-copy">
-            <h3>Beyond the Crowds</h3>
-            <p>While staying with my aunt in the Bronx, I noticed how much park activity varied from one place to the next. I wanted to know what was behind it, so I went through 47 years of National Park Service records.</p>
+      <section class="room kernel" id="kernel" aria-labelledby="kernel-title">
+        <div class="wrap grid">
+          <div class="copy">
+            <h2 id="kernel-title">What Breaks Linux</h2>
+            <p class="lead">When a change to Linux causes a bug, the fix usually names it. So I followed 954,000 changes to see which ones came back.</p>
+            <p>About 7% need a fix within a year. A model that only knows what was true on the day can point to a fifth of changes that holds 6 in 10 of them, and I tested it on six years it had never seen.</p>
+            <p>2026 looks different from every year before it. The typical bug being fixed is now almost three years old, up from one.</p>
+            <p class="stack">Python, pandas, scikit-learn, survival analysis, git</p>
+            <div class="links"><a href="/projects/what-breaks-linux/">Read the analysis</a><a href="https://github.com/amgazal/my-portfolio/tree/main/projects/what-breaks-linux/analysis" target="_blank" rel="noopener noreferrer">Code</a></div>
+          </div>
+          <div>
+            <form class="kernel-demo" id="kernel-demo">
+              <div>
+                <label for="kernel-area">Part of Linux</label>
+                <select id="kernel-area"><option>Core kernel</option></select>
+                <label for="kernel-lines">Size of the change</label>
+                <select id="kernel-lines"><option>31 to 100 lines</option></select>
+                <div aria-live="polite"><p class="result" id="kernel-result">15 in 100 needed a fix within a year</p><p class="basis" id="kernel-basis">Based on 2,993 real changes.</p></div>
+              </div>
+              <div class="hundred" id="kernel-hundred" aria-hidden="true"></div>
+            </form>
+            <p class="demo-note">Real rates for changes merged from 2020 to 2025. Pick a part and a size.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="room parks" id="beyond-the-crowds" aria-labelledby="parks-title">
+        <div class="wrap grid">
+          <div class="copy">
+            <h2 id="parks-title">Beyond the Crowds</h2>
+            <p class="lead">While staying with my aunt in the Bronx, I noticed how much park activity varied from one place to the next. I wanted to know what was behind it.</p>
+            <p>So I went through 47 years of National Park Service records and built monthly forecasts for about 350 parks. Each one comes with a range, and the ranges hold up about 80% of the time, as they should.</p>
+            <p>By 2024 visits looked close to normal again. Then 2025 dropped further than in any of the 33 earlier periods I compared it with.</p>
             <p class="stack">Python, pandas, DuckDB SQL, scikit-learn</p>
             <div class="links"><a href="/projects/beyond-the-crowds/">Read the analysis</a><a href="https://github.com/amgazal/national-parks-visitation-analysis" target="_blank" rel="noopener noreferrer">Code</a></div>
           </div>
-          <figure class="demo parks-demo">
-            <figcaption><strong>Visits fell 27.6% in 2020 and were back up to 323 million by 2025</strong>Recreation visits per year. The number of reporting sites grew over this period.</figcaption>
+          <figure class="parks-demo">
+            <figcaption><strong>Visits fell 27.6% in 2020 and were at 323 million in 2025</strong>Recreation visits per year. The number of reporting sites grew over this period.</figcaption>
             <svg viewBox="0 0 720 300" role="img" aria-label="Line chart of recreation visits rising from 205 million in 1979 to 323 million in 2025, with a sharp drop to 237 million in 2020">
               <line x1="0" y1="270" x2="720" y2="270"/>
               <path d="M8.0 234.2L21.7 212.9L35.4 187.3L49.1 178.3L62.8 180.2L76.5 172.9L90.2 152.2L103.9 127.3L117.6 118.6L131.3 125.4L145.0 143.8L158.7 163.3L172.3 146.0L186.0 136.3L199.7 138.5L213.4 144.9L227.1 143.6L240.8 148.9L254.5 135.5L268.2 119.3L281.9 118.8L295.6 120.5L309.3 129.0L323.0 132.6L336.7 148.3L350.4 133.2L364.1 138.0L377.8 139.2L391.5 135.1L405.2 136.1L418.9 120.9L432.6 127.0L446.3 130.3L460.0 124.9L473.7 137.8L487.3 110.8L501.0 90.4L514.7 56.9L528.4 57.0L542.1 74.9L555.8 61.7L569.5 189.4L583.2 104.7L596.9 83.7L610.6 64.6L624.3 55.6L638.0 68.1"/>
@@ -164,18 +216,22 @@
               <text class="year" x="8" y="293">1979</text><text class="year" x="569.5" y="293" text-anchor="middle">2020</text><text class="year" x="638" y="293" text-anchor="middle">2025</text>
             </svg>
           </figure>
-        </article>
+        </div>
+      </section>
+    </div>
 
-        <h3 class="more-title">A few more</h3>
+    <section class="plain" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title">A few more</h2>
         <ul class="more">
-          <li id="bridge"><h4>Bridge</h4><div><p>Breaks unfamiliar university processes into clear steps for international students. It grew out of how overwhelming routine forms can feel when the whole system is new to you.</p><div class="links"><a href="https://bridge-navigator.netlify.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/bridge" target="_blank" rel="noopener noreferrer">Code</a></div></div></li>
-          <li><h4>AI Tweet Detection</h4><div><p>A team project through AI4ALL. I trained the Random Forest model, which told human tweets from AI ones about 82% of the time.</p><div class="links"><a href="https://github.com/amgazal/Machine-Learning-project-22D" target="_blank" rel="noopener noreferrer">Code</a><a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app" target="_blank" rel="noopener noreferrer">Demo (slow to wake up)</a></div></div></li>
-          <li><h4>Future Civilizations Society</h4><div><p>A Cornell club whose website I build and keep up to date as conference speakers and schedules change.</p><div class="links"><a href="https://futurecivilizations.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/FCS" target="_blank" rel="noopener noreferrer">Code</a></div></div></li>
+          <li id="bridge"><h3>Bridge</h3><div><p>Breaks unfamiliar university processes into clear steps for international students. It grew out of how overwhelming routine forms can feel when the whole system is new to you.</p><div class="links"><a href="https://bridge-navigator.netlify.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/bridge" target="_blank" rel="noopener noreferrer">Code</a></div></div></li>
+          <li><h3>AI Tweet Detection</h3><div><p>A team project through AI4ALL. I trained the Random Forest model, which told human tweets from AI ones about 82% of the time.</p><div class="links"><a href="https://github.com/amgazal/Machine-Learning-project-22D" target="_blank" rel="noopener noreferrer">Code</a><a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app" target="_blank" rel="noopener noreferrer">Demo (slow to wake up)</a></div></div></li>
+          <li><h3>Future Civilizations Society</h3><div><p>A Cornell club whose website I build and keep up to date as conference speakers and schedules change.</p><div class="links"><a href="https://futurecivilizations.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/FCS" target="_blank" rel="noopener noreferrer">Code</a></div></div></li>
         </ul>
       </div>
     </section>
 
-    <section id="experience" aria-labelledby="experience-title">
+    <section class="plain" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
         <h2 id="experience-title">Experience</h2>
         <ul class="roles">
@@ -199,23 +255,23 @@
       </div>
     </section>
 
-    <section id="about" aria-labelledby="about-title">
-      <div class="wrap"><div class="split">
+    <section class="plain" id="about" aria-labelledby="about-title">
+      <div class="wrap grid">
         <h2 id="about-title">About</h2>
         <div>
           <p>I’ve spent a lot of time helping people when something isn’t working: at an IT desk, while teaching, and in customer-facing jobs. That has made me notice the small points of friction that software often ignores.</p>
           <p>I now work across the stack, from React interfaces to APIs, PostgreSQL, authentication, testing and deployment. I’m in Ithaca, New York, and graduate in 2028.</p>
           <p>Day to day I use TypeScript, JavaScript, Python, Go and SQL, with React and Vite on the front end and PostgreSQL and Supabase behind it. I test with Vitest and Playwright, and ship with Docker and GitHub Actions. I also know Java, pandas and scikit-learn.</p>
         </div>
-      </div></div>
+      </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="wrap"><div class="split">
+    <section class="plain" id="contact" aria-labelledby="contact-title">
+      <div class="wrap grid">
         <h2 id="contact-title">Let’s talk</h2>
         <div><p>If you want to talk about a project, a role, or something interesting to build, send me a message.</p>
         <a class="email" href="mailto:amg526@cornell.edu">amg526@cornell.edu</a></div>
-      </div></div>
+      </div>
     </section>
   </main>
   <footer><div class="wrap">© <span id="footer-year">2026</span> Abdallah Gazal</div></footer>

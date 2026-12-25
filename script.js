@@ -9,7 +9,7 @@
   function showTheme() {
     const dark = isDark();
     toggle.textContent = dark ? 'Light mode' : 'Dark mode';
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#151515' : '#ffffff';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#131516' : '#ffffff';
   }
   // Follow the system until the visitor picks a theme.
   toggle.addEventListener('click', () => {

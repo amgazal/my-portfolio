@@ -244,6 +244,14 @@
       [29, 'Bundle up', ['Thermal or long-sleeve base', 'Sweater or fleece', 'Insulated winter coat', 'Beanie and gloves']],
       [-200, 'Serious cold', ['Thermal base layer', 'Warm sweater or fleece', 'Heavy insulated parka', 'Hat, gloves and scarf']]
     ];
+    // The same regional photographs Layer uses, by the temperature that suits each one.
+    const places = [
+      [32, 'midwest-winter', 'Lake Superior, Minnesota, by MichaelDPhotos, CC BY-SA 4.0'],
+      [58, 'northeast-autumn', 'Lake Willoughby, Vermont, by King of Hearts, CC BY-SA 4.0'],
+      [72, 'plains-spring', 'Texas bluebonnets, by 8bit12man, CC BY 4.0'],
+      [82, 'northwest-summer', 'Mount Rainier, Washington, by Bob Collowan, CC BY-SA 3.0'],
+      [200, 'desert', 'Valley of Fire, Nevada, by The Cosmonaut, CC BY-SA 2.5 CA']
+    ];
     const form = $('layer-form'), slider = $('layer-temp');
     const scenes = [...document.querySelectorAll('.scene')];
     let shown = '';
@@ -269,7 +277,8 @@
         $('layer-dress').textContent = `Dress for ${effective}°F.`;
         $('layer-items').replaceChildren(...items.map(item => el('li', '', item)));
       }
-      const name = t <= 34 ? 'snow' : t < 62 ? 'cloudy' : 'clear';
+      const [name, credit] = places.find(([max]) => t <= max).slice(1);
+      $('layer-credit').textContent = credit;
       scenes.forEach(scene => {
         const on = scene.dataset.scene === name;
         if (on && scene.dataset.src) { scene.src = scene.dataset.src; delete scene.dataset.src; }
@@ -279,6 +288,30 @@
     form.addEventListener('input', draw);
     form.addEventListener('submit', event => event.preventDefault());
     draw();
+  }
+
+  /* What Breaks Linux: measured rates from the analysis, one table for every part and size. */
+  function kernel() {
+    const area = $('kernel-area'), lines = $('kernel-lines');
+    const squares = Array.from({ length: 100 }, () => $('kernel-hundred').appendChild(el('i')));
+    const show = (rate, count) => {
+      const hits = Math.round(rate);
+      squares.forEach((square, i) => square.classList.toggle('hit', i < hits));
+      $('kernel-result').textContent = `${rate < 1 ? 'Fewer than 1' : hits} in 100 needed a fix within a year`;
+      $('kernel-basis').textContent = `Based on ${count.toLocaleString('en-US')} real changes${count < 200 ? ', so take it loosely' : ''}.`;
+    };
+    show(14.9, 2993);
+    fetch('/projects/what-breaks-linux/rates.v1.json').then(response => response.json()).then(data => {
+      const words = data.lines.map(range => (range.includes('+') ? 'More than 1,000 lines' : `${range.replace('-', ' to ').replace('1000', '1,000')} lines`));
+      const last = names => names.sort((a, b) => a.startsWith('Everything') - b.startsWith('Everything') || a.localeCompare(b));
+      area.replaceChildren(...last(Object.keys(data.rates)).map(name => new Option(name)));
+      lines.replaceChildren(...words.map((name, i) => new Option(name, i)));
+      area.value = 'Core kernel'; lines.value = '3';
+      const draw = () => show(...data.rates[area.value][lines.value]);
+      $('kernel-demo').addEventListener('input', draw);
+      draw();
+    }).catch(() => { area.disabled = lines.disabled = true; });
+    $('kernel-demo').addEventListener('submit', event => event.preventDefault());
   }
 
   /* Donyma: both load times, played back in real time. */
@@ -295,7 +328,7 @@
     });
   }
 
-  [relay, resolve, layer, race].forEach(start => {
+  [relay, resolve, layer, kernel, race].forEach(start => {
     try { start(); } catch (error) { console.error(error); }
   });
 })();

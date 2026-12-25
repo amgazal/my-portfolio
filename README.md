@@ -1,4 +1,4 @@
-# Abdallah Gazal — Portfolio
+# Abdallah Gazal, portfolio
 
 A lightweight software-engineering portfolio built with HTML, CSS, and vanilla JavaScript. No build step or runtime dependencies.
 
@@ -13,20 +13,31 @@ Open http://localhost:8000.
 ## Structure
 
 - `index.html`: home page content and metadata. It reads fully without JavaScript.
-- `styles.css`: shared colors, type and layout for both pages, in light and dark. Orange always marks a failure and green a finished job.
+- `styles.css`: shared colors, type and layout in light and dark. Each project is a full-width room with its own colors. All spacing comes from one scale (8, 16, 24, 32, 48, 64, 96), and text keeps at least 7:1 contrast (WCAG AAA).
 - `script.js`: shared theme preference and section navigation.
 - `demos.js`: the home page interactions, each independent of the others.
   - **Relay** is a simplified model of claims, lease expiry and retries. It is not connected to the Go service.
   - **Resolve** uses the Wi-Fi question tree and first suggested fixes from the Resolve repository.
   - **Layer** uses the comfort offsets, activity adjustments and temperature bands from the Layer repository.
+  - **What Breaks Linux** reads measured rates from `projects/what-breaks-linux/rates.v1.json`.
   - **Load times** replays the 3.0 and 2.4 second measurements at real speed.
-- `assets/`: self-hosted Young Serif and Alegreya Sans fonts (SIL Open Font License), portrait and Layer scenes.
+- `assets/`: self-hosted Young Serif and Alegreya Sans fonts (SIL Open Font License), portrait and five of Layer's landscapes, credited on the page.
 - `Abdallah_Gazal_Resume.pdf`: the only resume PDF; every resume link uses this filename.
 - `CNAME`: custom domain.
 
 The theme follows the system until a visitor uses the switch in the header. With reduced motion on, the Relay model waits for Start and moves in steps.
 
 The site is deployed through GitHub Pages at https://amgazal.com.
+
+## What Breaks Linux
+
+`/projects/what-breaks-linux/` is the write-up. The analysis behind it, with its tests and results, is in `projects/what-breaks-linux/analysis`.
+
+`tools/charts.py` writes the static charts on both project pages from the analysis reports:
+
+```sh
+python3 tools/charts.py ../national-parks-visitation-analysis projects/what-breaks-linux/analysis
+```
 
 ## Beyond the Crowds
 

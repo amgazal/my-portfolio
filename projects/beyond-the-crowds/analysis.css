@@ -1,16 +1,17 @@
 /* Project-specific layout; colors, typography and navigation come from styles.css. */
 .analysis-main { max-width: calc(920px + 2 * var(--gutter)); }
 .analysis-main ~ footer .wrap { max-width: calc(920px + 2 * var(--gutter)); }
-.analysis-main > section { padding-block: 52px; border-bottom: 1px solid var(--line); }
-.analysis-main h2 { font-size: clamp(1.625rem, 3vw, 2.25rem); font-weight: 400; }
+.analysis-main > section { padding-block: var(--s8); border-bottom: 1px solid var(--line); }
+.analysis-main h2 { font-size: clamp(1.75rem, 3vw, 2.375rem); font-weight: 400; }
 .analysis-main .project-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; }
 .analysis-main .project-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; }
-.analysis-intro { padding: 30px 0 40px; border-bottom: 1px solid var(--line); }
+.analysis-intro { padding: var(--s4) 0 var(--s6); border-bottom: 1px solid var(--line); }
 .back-link { display: inline-block; padding-block: 8px; margin-bottom: 28px; color: var(--muted); font-size: 1.0625rem; }
 .analysis-intro h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); font-family: var(--display); font-weight: 400; line-height: 1; }
 .analysis-intro .project-label { margin-bottom: 12px; }
 .analysis-deck { font-size: 1.25rem; line-height: 1.5; color: var(--ink); margin: 10px 0 24px; max-width: 32ch; }
-.analysis-intro p + .annotation { margin-top: 14px; }
+.analysis-intro p + p { margin-top: 14px; }
+.analysis-intro .analysis-deck { margin-top: 10px; }
 .analysis-main section > p { max-width: 66ch; }
 .analysis-main h2 { margin-bottom: 16px; }
 .analysis-main section > p + p { margin-top: 14px; }
@@ -20,6 +21,15 @@
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart-grid { stroke: var(--line); stroke-width: 1; }
 .chart-label { fill: var(--muted); font: 1.0625rem 'Alegreya Sans', sans-serif; }
+.line { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.line.main { stroke: var(--accent); }
+.line.other { stroke: var(--fail-text); }
+.line.quiet { stroke: var(--muted); stroke-dasharray: 2 8; }
+.band { fill: var(--muted); opacity: .22; }
+.end { font: 700 1.125rem 'Alegreya Sans', sans-serif; }
+.end.main { fill: var(--accent); }
+.end.other { fill: var(--fail-text); }
+.end.quiet { fill: var(--muted); }
 .chart-line { fill: none; stroke: var(--accent); stroke-width: 2.8; stroke-linejoin: round; }
 .chart-area { fill: var(--accent); opacity: .06; }
 .chart-marker { fill: var(--accent); stroke: var(--page); stroke-width: 2; }
@@ -62,6 +72,11 @@ tbody th { font-weight: 500; }
 .notes-subtitle { margin: 28px 0 12px; font-size: 1.0625rem; }
 .source-note { margin-top: 22px; font-size: 1.0625rem; }
 .source-note a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .chart svg[role] .chart-label { font-size: 30px; }
+  .chart svg[role] .end { font-size: 30px; }
+  .chart svg[role] .line { stroke-width: 6; }
+}
 @media (max-width: 560px) {
   .analysis-deck { font-size: 1.125rem; }
   .analysis-intro { padding-bottom: 30px; }
