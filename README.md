@@ -20,7 +20,7 @@ Open http://localhost:8000.
   - **Resolve** uses the Wi-Fi question tree and first suggested fixes from the Resolve repository.
   - **Layer** uses the comfort offsets, activity adjustments and temperature bands from the Layer repository.
   - **Load times** replays the 3.0 and 2.4 second measurements at real speed.
-- `assets/`: self-hosted Alegreya Sans font (SIL Open Font License), portrait and Layer scenes.
+- `assets/`: self-hosted Young Serif and Alegreya Sans fonts (SIL Open Font License), portrait and Layer scenes.
 - `Abdallah_Gazal_Resume.pdf`: the only resume PDF; every resume link uses this filename.
 - `CNAME`: custom domain.
 
