@@ -12,22 +12,26 @@ Open http://localhost:8000.
 
 ## Structure
 
-- `index.html`: profile, projects, experience, About, skills, contact, and metadata.
-- `styles.css`: warm light palette, intentional dark palette, sticky desktop identity rail, and single-column layouts at 900px and below.
-- `script.js`: persisted theme preference and active section navigation.
-- `headshot.jpg`: original portrait; `assets/headshot-small.jpg`: smaller responsive copy.
-- `resolve.webp`, `layer.webp`: featured previews. Full-resolution originals remain available through the preview links.
-- `Abdallah_Gazal_Resume.pdf`: the only resume PDF; every Resume action uses this exact filename.
-- `CNAME`: existing custom domain, unchanged.
+- `index.html`: home page content and metadata. It reads fully without JavaScript.
+- `styles.css`: shared colors, type and layout for both pages, in light and dark. Orange always marks a failure and green a finished job.
+- `script.js`: shared theme preference and section navigation.
+- `demos.js`: the home page interactions, each independent of the others.
+  - **Relay** is a simplified model of claims, lease expiry and retries. It is not connected to the Go service.
+  - **Resolve** uses the Wi-Fi question tree and first suggested fixes from the Resolve repository.
+  - **Layer** uses the comfort offsets, activity adjustments and temperature bands from the Layer repository.
+  - **Load times** replays the 3.0 and 2.4 second measurements at real speed.
+- `assets/`: self-hosted Archivo font (SIL Open Font License), portrait and Layer scenes.
+- `Abdallah_Gazal_Resume.pdf`: the only resume PDF; every resume link uses this filename.
+- `CNAME`: custom domain.
 
-The page is readable without JavaScript. Theme preference follows the system until a visitor makes a manual selection. Reduced motion disables smooth scrolling and hover movement. All navigation links remain visible on mobile.
+The theme follows the system until a visitor chooses one. With reduced motion on, the Relay model waits for Start and moves in steps.
 
 The site is deployed through GitHub Pages at https://amgazal.com.
 
 ## Beyond the Crowds
 
 The project card links to `/projects/beyond-the-crowds/`, a static analysis page
-using the existing shared theme, typography, identity rail and navigation script.
+using the existing shared theme, typography, header and navigation script.
 Its scoped `analysis.css` and vanilla `analysis.js` add responsive SVG charts,
 keyboard controls and HTML data tables. No runtime libraries or build step were added.
 
