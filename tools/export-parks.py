@@ -45,15 +45,15 @@ points = ' '.join(f'{x(r):.2f},{y(r):.2f}' for r in annual)
 svg = '''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
 <title id="title">NPS recreation visits, 1979–2025</title><desc id="desc">Reported visits rose from 205 million to 323 million, with a sharp drop in 2020. Reporting coverage changes over time.</desc>
 <rect width="1000" height="560" fill="#ffffff"/>
-<g font-family="sans-serif" fill="#525c86"><text x="76" y="68" font-size="22" fill="#0c1a4b">Recreation visits over time</text><text x="76" y="103" font-size="16">National Park Service · millions of visits</text>'''
+<g font-family="sans-serif" fill="#63625f"><text x="76" y="68" font-size="22" fill="#191919">Recreation visits over time</text><text x="76" y="103" font-size="16">National Park Service · millions of visits</text>'''
 for tick in [200,250,300,350]:
     yy=414-(tick-200)/150*270
-    svg+=f'<path d="M76 {yy}H916" stroke="#c3cbe6"/><text x="60" y="{yy+6}" text-anchor="end" font-size="17">{tick}</text>'
-svg+=f'<polyline points="{points}" fill="none" stroke="#2039d6" stroke-width="3.5" stroke-linejoin="round"/>'
+    svg+=f'<path d="M76 {yy}H916" stroke="#d5d4d0"/><text x="60" y="{yy+6}" text-anchor="end" font-size="17">{tick}</text>'
+svg+=f'<polyline points="{points}" fill="none" stroke="#1f4fc4" stroke-width="3.5" stroke-linejoin="round"/>'
 for year in [1979,2000,2020,2025]:
     r=next(r for r in annual if r['year']==year)
     svg+=f'<text x="{x(r)}" y="448" text-anchor="middle" font-size="17">{year}</text>'
-r=annual[-1]; svg+=f'<circle cx="{x(r)}" cy="{y(r)}" r="5" fill="#2039d6"/><text x="76" y="513" font-size="16">Reported visits, not unique visitors. Coverage varies by year.</text></g></svg>'
+r=annual[-1]; svg+=f'<circle cx="{x(r)}" cy="{y(r)}" r="5" fill="#1f4fc4"/><text x="76" y="513" font-size="16">Reported visits, not unique visitors. Coverage varies by year.</text></g></svg>'
 (ROOT/'assets/beyond-the-crowds.svg').write_text(svg+'\n')
 # Static, screen-reader-friendly tables also serve visitors without JavaScript.
 page=destination/'index.html'

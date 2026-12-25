@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abdallah Gazal, Software Engineer</title>
-  <meta name="description" content="Abdallah Gazal is a software engineer studying Information Science at Cornell. Try his projects right on the page: crash a job queue, troubleshoot Wi-Fi, dress for the weather.">
+  <meta name="description" content="Abdallah Gazal is a software engineer studying Information Science at Cornell. Projects, experience, and ways to get in touch.">
   <link rel="canonical" href="https://amgazal.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://amgazal.com/">
   <meta property="og:title" content="Abdallah Gazal, Software Engineer">
-  <meta property="og:description" content="I build software around the people using it. Try the projects right on the page.">
+  <meta property="og:description" content="I build software around the people using it. Projects and experience.">
   <meta property="og:image" content="https://amgazal.com/og-image.jpg">
-  <meta property="og:image:alt" content="Abdallah Gazal, software engineer. I build software around the people using it.">
+  <meta property="og:image:alt" content="Hi, I’m Abdallah. I build software around the people using it.">
   <meta property="og:site_name" content="Abdallah Gazal">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="Abdallah Gazal">
-  <meta name="theme-color" content="#c4d4ff">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script>
     // Apply preference before paint; storage may be unavailable in private contexts.
@@ -27,7 +27,7 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
   <script src="/demos.js" defer></script>
@@ -46,33 +46,33 @@
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <label class="appearance" hidden>Theme
-        <select id="appearance">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
+      <button class="theme-toggle" id="theme-toggle" type="button" hidden>Dark mode</button>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <div class="hero">
-      <div class="wrap">
-        <h1>I build software around the people using it.</h1>
-        <div class="intro">
-          <p><strong>Abdallah Gazal, software engineer.</strong> I study Information Science at Cornell, class of 2028, and work from the interface down to the systems behind it. I’m looking for a summer 2027 software engineering internship.</p>
-          <div class="actions">
-            <a class="button button-primary" href="/Abdallah_Gazal_Resume.pdf" target="_blank" rel="noopener noreferrer">View resume</a>
-            <a class="button" href="mailto:amg526@cornell.edu">Email me</a>
-            <a href="https://github.com/amgazal" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/abdallah-m-gazal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
+    <div class="wrap intro">
+      <div>
+        <h1>Hi, I’m Abdallah.<br>I build software around the people using it.</h1>
+        <p>I’m a software engineer studying Information Science at Cornell, and I work at a campus IT desk. A lot of what I build starts with something I’ve seen confuse people, including me.</p>
+        <div class="actions">
+          <a class="button" href="/Abdallah_Gazal_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="mailto:amg526@cornell.edu">Email</a>
+          <a href="https://github.com/amgazal" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/abdallah-m-gazal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-        <section class="relay" id="relay" aria-labelledby="relay-title">
+      </div>
+      <img src="/assets/portrait.webp" alt="Abdallah Gazal" width="480" height="522">
+    </div>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Projects</h2>
+
+        <article class="project wide" id="relay">
           <div class="relay-head">
             <div>
-              <h2 id="relay-title">Go on, crash a worker</h2>
-              <p>Relay is a job queue I built in Go and PostgreSQL. When a worker dies, its job isn’t lost: the claim expires, the job goes back in line, and another worker picks it up.</p>
+              <h3>Relay</h3>
+              <p>A background job queue in Go and PostgreSQL. I built it to handle work reliably even when workers crash. Crash one below and keep an eye on the gap it leaves.</p>
             </div>
             <button class="button button-small" id="relay-toggle" type="button" hidden>Pause</button>
           </div>
@@ -82,29 +82,19 @@
             <div class="finished"><p class="board-title">Finished jobs, in order</p><div class="ledger" id="relay-ledger" aria-hidden="true"></div><p class="tally" id="relay-tally"></p></div>
           </div>
           <p class="visually-hidden" id="relay-live" aria-live="polite"></p>
-          <div class="relay-foot">
-            <p>This is a simplified model running in your browser. In the real crash test, all 10,003 accepted jobs were accounted for: 10,002 succeeded, and one was set up to run out of retries.</p>
-            <div class="links"><a href="https://github.com/amgazal/relay-queue" target="_blank" rel="noopener noreferrer">Relay on GitHub</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Crash test results</a></div>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <section id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <h2 class="section-title" id="work-title">Try the rest</h2>
+          <p class="after">This is a small model of the real thing. When I tested Relay itself, I killed workers partway through 10,003 jobs. 10,002 finished, and the last one was a job I’d set up to fail.</p>
+          <div class="links"><a href="https://github.com/amgazal/relay-queue" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Test results</a></div>
+        </article>
 
         <article class="project" id="resolve">
           <div class="project-copy">
             <h3>Resolve</h3>
-            <p class="lead">Turns “my Wi-Fi is broken” into a fix, or into a ticket a technician can use.</p>
-            <p>I work an IT desk, and getting help often starts with the same problem: explaining what went wrong. Resolve asks one question at a time, suggests fixes, and passes everything it learned to a technician if those fail.</p>
-            <p>PostgreSQL checks every answer and controls who can see each ticket. Browser tests cover keyboard use, accessibility rules and screens down to 320 pixels wide.</p>
-            <p class="stack">React, TypeScript, PostgreSQL, Supabase, Playwright</p>
-            <div class="links"><a href="https://resolve.amgazal.com/" target="_blank" rel="noopener noreferrer">Open the Resolve demo</a><a href="https://github.com/amgazal/Resolve" target="_blank" rel="noopener noreferrer">Resolve on GitHub</a></div>
+            <p>I built Resolve after seeing how often getting technical help starts with the same problem: explaining what went wrong.</p>
+            <p>It asks one question at a time and suggests fixes. If nothing works, a technician gets the whole history, so nobody has to explain it twice.</p>
+            <p class="stack">React, TypeScript, PostgreSQL, Supabase</p>
+            <div class="links"><a href="https://resolve.amgazal.com/" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/amgazal/Resolve" target="_blank" rel="noopener noreferrer">Code</a></div>
           </div>
-          <div>
-            <div class="demo resolve-demo" id="resolve-demo">
+          <div><div class="demo resolve-demo" id="resolve-demo">
               <div class="ask" id="resolve-ask">
                 <p class="said">“My laptop connects to Wi-Fi but websites won’t load.”</p>
                 <h4 id="resolve-question" tabindex="-1">Does your device show as connected to the network?</h4>
@@ -115,21 +105,18 @@
                 <dl id="resolve-facts"><div><dt>Reported</dt><dd>Wi-Fi issue</dd></div></dl>
               </div>
             </div>
-            <p class="demo-note">These are the real questions from Resolve’s Wi-Fi path.</p>
-          </div>
+            <p class="demo-note">Resolve’s actual Wi-Fi questions. Try answering them.</p></div>
         </article>
 
         <article class="project" id="layer">
           <div class="project-copy">
             <h3>Layer</h3>
-            <p class="lead">Tells you what to wear, based on how the weather feels to you.</p>
-            <p>The same 50 degrees calls for a light jacket on one person and a warm coat on another. Layer starts from how you usually feel, weighs the forecast over your whole outing, and adjusts when you rate the advice afterwards.</p>
-            <p>It works without an account, and ratings sync without duplicates if an upload gets interrupted.</p>
-            <p class="stack">React, JavaScript, PostgreSQL, Supabase, Open-Meteo</p>
-            <div class="links"><a href="https://layer.amgazal.com/" target="_blank" rel="noopener noreferrer">Open Layer</a><a href="https://github.com/amgazal/Layer" target="_blank" rel="noopener noreferrer">Layer on GitHub</a></div>
+            <p>I started Layer after realizing that the temperature alone doesn’t always tell you what the weather will actually feel like.</p>
+            <p>You tell it whether you usually run cold or warm and what you’re heading out to do, and it tells you what to wear. Rate it later and it adjusts.</p>
+            <p class="stack">React, JavaScript, PostgreSQL, Supabase</p>
+            <div class="links"><a href="https://layer.amgazal.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/Layer" target="_blank" rel="noopener noreferrer">Code</a></div>
           </div>
-          <div>
-            <div class="demo layer-demo" id="layer-demo">
+          <div><div class="demo layer-demo" id="layer-demo">
               <img class="scene on" data-scene="cloudy" src="/assets/layer/cloudy.webp" alt="" width="1100" height="900" loading="lazy" decoding="async">
               <img class="scene" data-scene="clear" data-src="/assets/layer/clear.webp" alt="" width="1100" height="900" decoding="async">
               <img class="scene" data-scene="snow" data-src="/assets/layer/snow.webp" alt="" width="1100" height="900" decoding="async">
@@ -153,17 +140,15 @@
                 <ul id="layer-items"><li>Long sleeve or sweater</li><li>A real jacket</li></ul>
               </div>
             </div>
-            <p class="demo-note">This uses Layer’s own temperature bands and comfort offsets. The app also accounts for wind, rain, sun and time outside.</p>
-          </div>
+            <p class="demo-note">A cut-down version. The real one also looks at wind, rain, sun and how long you’ll be out.</p></div>
         </article>
 
         <article class="project" id="beyond-the-crowds">
           <div class="project-copy">
             <h3>Beyond the Crowds</h3>
-            <p class="lead">Why do some national parks draw so many more visits than others?</p>
-            <p>I analyzed 47 years of National Park Service records in Python and SQL, then built an interactive write-up covering yearly trends, seasons and types of park.</p>
+            <p>While staying with my aunt in the Bronx, I noticed how much park activity varied from one place to the next. I wanted to know what was behind it, so I went through 47 years of National Park Service records.</p>
             <p class="stack">Python, pandas, DuckDB SQL, scikit-learn</p>
-            <div class="links"><a href="/projects/beyond-the-crowds/">Explore the analysis</a><a href="https://github.com/amgazal/national-parks-visitation-analysis" target="_blank" rel="noopener noreferrer">Analysis on GitHub</a></div>
+            <div class="links"><a href="/projects/beyond-the-crowds/">Read the analysis</a><a href="https://github.com/amgazal/national-parks-visitation-analysis" target="_blank" rel="noopener noreferrer">Code</a></div>
           </div>
           <figure class="demo parks-demo">
             <figcaption><strong>Visits fell 27.6% in 2020 and were back up to 323 million by 2025</strong>Recreation visits per year. The number of reporting sites grew over this period.</figcaption>
@@ -177,85 +162,55 @@
           </figure>
         </article>
 
-        <div class="also">
-          <article id="bridge">
-            <h3>Bridge</h3>
-            <p>Breaks unfamiliar university processes into clear steps, so international students know what to do and what comes next. Made for the 2026 Stellic Pathfinders Challenge.</p>
-            <p class="stack">React, TypeScript, Vite</p>
-            <div class="links"><a href="https://bridge-navigator.netlify.app/" target="_blank" rel="noopener noreferrer">Open Bridge</a><a href="https://github.com/amgazal/bridge" target="_blank" rel="noopener noreferrer">Bridge on GitHub</a></div>
-          </article>
-          <article>
-            <h3>AI Tweet Detection</h3>
-            <p>A team project through AI4ALL. I trained the Random Forest model that separates human tweets from AI ones, with about 82% accuracy on 7,089 tweets it hadn’t seen.</p>
-            <p class="stack">Python, pandas, scikit-learn</p>
-            <div class="links"><a href="https://github.com/amgazal/Machine-Learning-project-22D" target="_blank" rel="noopener noreferrer">Notebooks on GitHub</a><a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app" target="_blank" rel="noopener noreferrer">Demo (slow to wake up)</a></div>
-          </article>
-          <article>
-            <h3>Future Civilizations Society</h3>
-            <p>The website for a Cornell student organization and its annual conference. I build it and keep it current as speakers, schedules and plans change.</p>
-            <p class="stack">HTML, CSS, JavaScript</p>
-            <div class="links"><a href="https://futurecivilizations.com/" target="_blank" rel="noopener noreferrer">Visit the site</a><a href="https://github.com/amgazal/FCS" target="_blank" rel="noopener noreferrer">Site on GitHub</a></div>
-          </article>
-        </div>
+        <h3 class="more-title">A few more</h3>
+        <ul class="more">
+          <li id="bridge"><p><strong>Bridge</strong> breaks unfamiliar university processes into clear steps for international students. It grew out of how overwhelming routine forms can feel when the whole system is new to you.</p><div class="links"><a href="https://bridge-navigator.netlify.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/bridge" target="_blank" rel="noopener noreferrer">Code</a></div></li>
+          <li><p><strong>AI Tweet Detection</strong> was a team project through AI4ALL. I trained the Random Forest model, which told human tweets from AI ones about 82% of the time.</p><div class="links"><a href="https://github.com/amgazal/Machine-Learning-project-22D" target="_blank" rel="noopener noreferrer">Code</a><a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app" target="_blank" rel="noopener noreferrer">Demo (slow to wake up)</a></div></li>
+          <li><p><strong>Future Civilizations Society</strong> is a Cornell club whose website I build and keep up to date as conference speakers and schedules change.</p><div class="links"><a href="https://futurecivilizations.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/FCS" target="_blank" rel="noopener noreferrer">Code</a></div></li>
+        </ul>
       </div>
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
       <div class="wrap">
-        <h2 class="section-title" id="experience-title">Experience</h2>
-        <article class="lead-role">
-          <div class="role-line"><h3>Software Engineer Intern, Donyma Steel Complex</h3><p>May to August 2025, Kumasi, Ghana</p></div>
-          <div class="race">
-            <p class="race-text">I cut dashboard load time by 20% for a portal serving 5,000+ customers, using code splitting, lazy loading and React memoization. Here are both loads at their real speed.</p>
-            <div class="race-row before"><span>Before</span><div class="race-bar"><i></i></div><span>3.0 s</span></div>
-            <div class="race-row after"><span>After</span><div class="race-bar"><i style="width:80%"></i></div><span>2.4 s</span></div>
-            <button class="button button-small" id="race-play" type="button" hidden>Play both loads</button>
-          </div>
-          <div class="outcomes">
-            <p><strong>Form completion from 62% to 78%</strong>I analyzed about 50,000 interaction events in Python to find where people dropped off, then fixed the worst spots first.</p>
-            <p><strong>New screens in one day, not three</strong>I built 15+ shared React components for 10+ screens and removed about 1,200 lines of duplicate code.</p>
-            <p><strong>Correct orders for 300+ customers</strong>I fixed 12 data-flow bugs across eight REST endpoints by cleaning up dates, nulls and error responses.</p>
-          </div>
-        </article>
+        <h2 id="experience-title">Experience</h2>
         <ul class="roles">
-          <li><div><h3>IT Client Services Assistant</h3><p class="org">Cornell SC Johnson College of Business</p></div><p>I handle about 10 to 15 support requests a day from faculty and staff, and set up workstations for people starting out.</p><p class="when">Since January 2026</p></li>
-          <li><div><h3>Undergraduate Researcher</h3><p class="org">Predictable Prose, Cornell University</p></div><p>I annotate detective fiction for a study comparing how human readers and language models anticipate plot turns.</p><p class="when">Fall 2026</p></li>
-          <li><div><h3>Web Lead and Financial Coordinator</h3><p class="org">Future Civilizations Society</p></div><p>I build the society’s website and coordinate its event budget across teams.</p><p class="when">Since January 2026</p></li>
-          <li><div><h3>Student Manager</h3><p class="org">Cornell Dining</p></div><p>Promoted from Dining Associate. I supervise about 15 student employees per shift.</p><p class="when">Since February 2025</p></li>
-          <li><div><h3>Volunteer Programming Instructor</h3><p class="org">Programming Outreach</p></div><p>I taught HTML, CSS and JavaScript online to more than 50 high school students.</p><p class="when">May 2023 to August 2024</p></li>
+          <li><div><h3>Software Engineer Intern</h3><p class="org">Donyma Steel Complex, Kumasi, Ghana</p><p class="when">May to August 2025</p></div>
+            <div>
+              <p>I worked on a portal serving more than 5,000 customers. The dashboard took 3 seconds to load, and I got it down to 2.4 with code splitting, lazy loading and React memoization.</p>
+              <div class="race">
+                <div class="race-row before"><span>Before</span><div class="race-bar"><i></i></div><span>3.0 s</span></div>
+                <div class="race-row after"><span>After</span><div class="race-bar"><i style="width:80%"></i></div><span>2.4 s</span></div>
+                <button class="text-button" id="race-play" type="button" hidden>Play both at real speed</button>
+              </div>
+              <p>I also went through about 50,000 interaction events in Python to see where people were giving up. The biggest fix took form completion from 62% to 78%.</p>
+              <p>The rest was 15+ shared React components, which cut a new screen from about three days to one, and 12 data bugs that had been showing 300+ customers the wrong order details.</p>
+            </div></li>
+          <li><div><h3>IT Client Services Assistant</h3><p class="org">Cornell SC Johnson College of Business</p><p class="when">January 2026 to now</p></div><p>I help faculty and staff with laptops, software, accounts and Wi-Fi, usually 10 to 15 requests a day, and set up workstations.</p></li>
+          <li><div><h3>Undergraduate Researcher</h3><p class="org">Predictable Prose, Cornell University</p><p class="when">Fall 2026</p></div><p>I annotate detective fiction for a study comparing how people and language models see plot turns coming.</p></li>
+          <li><div><h3>Web Lead and Financial Coordinator</h3><p class="org">Future Civilizations Society</p><p class="when">January 2026 to now</p></div><p>I run the website and coordinate the event budget across teams.</p></li>
+          <li><div><h3>Student Manager</h3><p class="org">Cornell Dining</p><p class="when">February 2025 to now</p></div><p>I started as a dining associate and now supervise about 15 students a shift.</p></li>
+          <li><div><h3>Volunteer Programming Instructor</h3><p class="org">Programming Outreach</p><p class="when">May 2023 to August 2024</p></div><p>I taught HTML, CSS and JavaScript online to more than 50 high school students.</p></li>
         </ul>
       </div>
     </section>
 
     <section id="about" aria-labelledby="about-title">
       <div class="wrap">
-        <h2 class="section-title" id="about-title">About</h2>
-        <div class="about">
-          <img src="/assets/portrait.webp" alt="Abdallah Gazal" width="480" height="522" loading="lazy" decoding="async">
-          <div class="about-copy">
-            <p>I’ve spent a lot of time helping people when something isn’t working: at an IT desk, while teaching, and in customer-facing jobs. That has made me notice the small points of friction that software often ignores.</p>
-            <p>I now work across the stack, from React interfaces to APIs, PostgreSQL, authentication, testing and deployment. This site is plain HTML, CSS and JavaScript, with no framework and no build step.</p>
-            <dl class="skills">
-              <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Go, SQL, Java, HTML and CSS</dd></div>
-              <div><dt>Front end</dt><dd>React, Vite, responsive layout, accessibility testing</dd></div>
-              <div><dt>Back end and data</dt><dd>PostgreSQL, Supabase, REST APIs, pandas, scikit-learn</dd></div>
-              <div><dt>Tools</dt><dd>Git, GitHub Actions, Docker, Vitest, Playwright, Prometheus, Chrome DevTools</dd></div>
-            </dl>
-          </div>
+        <h2 id="about-title">About</h2>
+        <div class="about-copy">
+          <p>I’ve spent a lot of time helping people when something isn’t working: at an IT desk, while teaching, and in customer-facing jobs. That has made me notice the small points of friction that software often ignores.</p>
+          <p>I now work across the stack, from React interfaces to APIs, PostgreSQL, authentication, testing and deployment. I’m in Ithaca, New York, and graduate in 2028.</p>
+          <p>Day to day I use TypeScript, JavaScript, Python, Go and SQL, with React and Vite on the front end and PostgreSQL and Supabase behind it. I test with Vitest and Playwright, and ship with Docker and GitHub Actions. I also know Java, pandas and scikit-learn.</p>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
+    <section id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 class="section-title" id="contact-title">Let’s talk</h2>
-        <p>If you want to talk about a role, a project, or something interesting to build, send me a message.</p>
+        <h2 id="contact-title">Let’s talk</h2>
+        <p>If you want to talk about a project, a role, or something interesting to build, send me a message.</p>
         <a class="email" href="mailto:amg526@cornell.edu">amg526@cornell.edu</a>
-        <div class="actions">
-          <a class="button button-primary" href="/Abdallah_Gazal_Resume.pdf" target="_blank" rel="noopener noreferrer">View resume</a>
-          <a href="https://www.linkedin.com/in/abdallah-m-gazal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/amgazal" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
       </div>
     </section>
   </main>

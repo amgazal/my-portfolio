@@ -2,23 +2,24 @@
   'use strict';
 
   const root = document.documentElement;
-  const control = document.querySelector('#appearance');
+  const toggle = document.querySelector('#theme-toggle');
   const system = matchMedia('(prefers-color-scheme: dark)');
-  control.value = root.dataset.theme || 'system';
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
 
-  function updateBrowserColor() {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#1a2a68' : '#c4d4ff';
+  function showTheme() {
+    const dark = isDark();
+    toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#151515' : '#ffffff';
   }
-  control.addEventListener('change', () => {
-    if (control.value === 'system') delete root.dataset.theme;
-    else root.dataset.theme = control.value;
-    try { localStorage.setItem('portfolio-theme', control.value); } catch (_) {}
-    updateBrowserColor();
+  // Follow the system until the visitor picks a theme.
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch (_) {}
+    showTheme();
   });
-  control.parentElement.hidden = false;
-  system.addEventListener('change', updateBrowserColor);
-  updateBrowserColor();
+  toggle.hidden = false;
+  system.addEventListener('change', showTheme);
+  showTheme();
 
   const links = [...document.querySelectorAll('nav a')];
   const sections = links.map(link => document.querySelector(link.hash));
