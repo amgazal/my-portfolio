@@ -13,7 +13,7 @@ Open http://localhost:8000.
 ## Structure
 
 - `index.html`: home page content and metadata. It reads fully without JavaScript.
-- `styles.css`: shared colors, type and layout in light and dark. Each project is a full-width room with its own colors. All spacing comes from one scale (8, 16, 24, 32, 48, 64, 96), and text keeps at least 7:1 contrast (WCAG AAA).
+- `styles.css`: shared colors, type and layout in light and dark. One palette throughout: neutral grounds, a single navy accent, and orange only for failure. Projects alternate between the two grounds. All spacing comes from one scale (8, 16, 24, 32, 48, 64, 96), and text keeps at least 7:1 contrast (WCAG AAA).
 - `script.js`: shared theme preference and section navigation.
 - `demos.js`: the home page interactions, each independent of the others.
   - **Relay** is a simplified model of claims, lease expiry and retries. It is not connected to the Go service.
