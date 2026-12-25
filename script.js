@@ -8,7 +8,7 @@
 
   function updateBrowserColor() {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#111214' : '#f4f1ea';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#1a2a68' : '#c4d4ff';
   }
   control.addEventListener('change', () => {
     if (control.value === 'system') delete root.dataset.theme;
@@ -25,13 +25,13 @@
   function updateNavigation() {
     // Choose the last section above the reading line, including short end sections.
     const readingLine = Math.min(innerHeight * 0.3, 180);
-    let current = sections[0];
+    let current = null;
     sections.forEach(section => {
       if (section.getBoundingClientRect().top <= readingLine) current = section;
     });
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = sections.at(-1);
     links.forEach(link => {
-      if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+      if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   }
