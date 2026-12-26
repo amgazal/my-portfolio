@@ -53,7 +53,12 @@
       tally.textContent = text;
     }
     function measure() {
-      workers.forEach(w => { w.width = w.track.clientWidth - 48; });
+      // A paused simulation may change columns when the viewport rotates.
+      workers.forEach(w => { w.width = Math.max(0, w.track.clientWidth - 48); });
+      workers.forEach(w => {
+        if (w.state === 'working') w.tile.style.transform = `translateX(${w.elapsed / w.length * w.width}px)`;
+        if (w.state === 'crashed') w.tile.style.transform = `translateX(${w.stopped * w.width}px)`;
+      });
     }
     function paint(w) {
       const down = w.state === 'crashed' || w.state === 'returning' || w.state === 'restarting';
@@ -86,6 +91,7 @@
         if (w.elapsed < w.wait || !queue.length) return;
         w.job = queue.shift();
         w.state = 'working';
+        w.tile.style.transform = 'translateX(0)';
         w.elapsed = 0;
         w.length = 1500 + Math.random() * 1700;
         paint(w);

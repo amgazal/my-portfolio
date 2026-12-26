@@ -4,7 +4,7 @@
 
 It's plain HTML, CSS and JavaScript. There is no build step and nothing to install. [![Checks](https://github.com/amgazal/my-portfolio/actions/workflows/checks.yml/badge.svg)](https://github.com/amgazal/my-portfolio/actions/workflows/checks.yml)
 
-![The home page: seven moments where people get stuck, each with the project that came from it](docs/home.png)
+![Abdallah Gazal and the interactive Relay queue above the project index](docs/home.png)
 
 ## Preview locally
 
@@ -18,7 +18,8 @@ Open http://localhost:8000.
 
 - `index.html`: home page content and metadata. It reads fully without JavaScript.
 - `settings.js`: a visitor's page settings, applied before the first paint.
-- `styles.css`: shared colors, type and layout in light and dark. One palette throughout: neutral grounds, a single navy accent, and orange only for failure. Projects alternate between the two grounds. All spacing comes from one scale (8, 16, 24, 32, 48, 64, 96), and text keeps at least 7:1 contrast (WCAG AAA).
+- `styles.css` defines the paper and evergreen palette, night and high-contrast themes, typography, spacing and controls. Project layouts stack at 1080px, the introduction at 930px, and navigation and demo controls at 760px.
+- `projects/beyond-the-crowds/analysis.css` styles all five articles. Figures can extend beyond the reading column. Relay and Resolve include job-flow diagrams.
 - `script.js`: the Display panel in the header, and section navigation.
 - `demos.js`: the home page interactions, each independent of the others.
   - **Relay** is a simplified model of claims, lease expiry and retries. It is not connected to the Go service.

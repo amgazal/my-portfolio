@@ -32,7 +32,7 @@
       root.dataset[name] = saved[name] || defaults[name]();
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = { light: '#ffffff', dark: '#14171a', contrast: '#000000' }[root.dataset.theme];
+    if (meta) meta.content = { light: '#f8f7f0', dark: '#101b19', contrast: '#000000' }[root.dataset.theme];
     dispatchEvent(new Event('settings'));
   }
   function store() {

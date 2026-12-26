@@ -97,3 +97,53 @@ test('the page still reads without JavaScript', async ({ browser }) => {
   await expect(page.locator('#relay')).toContainText('I killed workers partway through 10,003 real jobs');
   await context.close();
 });
+
+test('Relay stays reachable from the introduction and the project in reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('.intro #relay-board')).toBeVisible();
+  await page.locator('#simulation a').click();
+  await expect(page).toHaveURL(/#relay$/);
+  await page.locator('#relay a[href="#simulation"]').click();
+  await expect(page.locator('#relay-toggle')).toBeInViewport();
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.locator('#relay-toggle')).toHaveText('Next step');
+});
+
+test('next project links visit each article once and return to Relay', async ({ page }) => {
+  await page.goto('/projects/relay/');
+  const visited = new Set();
+  for (let i = 1; i < pages.length; i++) {
+    visited.add(new URL(page.url()).pathname);
+    await page.locator('.next-study a').click();
+  }
+  expect([...visited].sort()).toEqual(pages.slice(1).sort());
+  await expect(page).toHaveURL(/\/projects\/relay\/$/);
+});
+
+test('the mobile display controls remain usable with enlarged text and a saved theme', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/');
+  await page.locator('#display-toggle').click();
+  await page.getByLabel('Dark', { exact: true }).check();
+  await page.getByLabel('Largest').check();
+  await page.keyboard.press('Escape');
+  for (const path of pages) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-text', 'larger');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320);
+  }
+});
+
+test('paused Relay jobs stay inside their tracks after resizing', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 1200 });
+  await page.goto('/');
+  await page.setViewportSize({ width: 320, height: 700 });
+  await expect.poll(() => page.locator('.track .job:visible').evaluateAll(jobs =>
+    jobs.length > 0 && jobs.every(job =>
+      job.getBoundingClientRect().right <= job.parentElement.getBoundingClientRect().right)
+  )).toBe(true);
+});

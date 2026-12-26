@@ -1,18 +1,18 @@
 /* Project-specific layout; colors, typography and navigation come from styles.css. */
-.analysis-main { max-width: calc(920px + 2 * var(--gutter)); }
-.analysis-main ~ footer .wrap { max-width: calc(920px + 2 * var(--gutter)); }
-.analysis-main > section { padding-block: var(--s8); border-bottom: 1px solid var(--line); }
-.analysis-main h2 { font-size: clamp(1.75rem, 3vw, 2.375rem); font-weight: 400; }
+.analysis-main { counter-reset: chapter; max-width: calc(960px + 2 * var(--gutter)); }
+.analysis-main ~ footer .wrap { max-width: calc(960px + 2 * var(--gutter)); }
+.analysis-main > section { counter-increment: chapter; position: relative; padding-block: clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); }
+.analysis-main h2 { font-size: clamp(1.875rem, 3.6vw, 2.875rem); font-weight: 400; }
 .analysis-main .project-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; }
 .analysis-main .project-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; }
 .analysis-intro { padding: var(--s4) 0 var(--s6); border-bottom: 1px solid var(--line); }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 28px; color: var(--muted); font-size: 1.0625rem; }
-.analysis-intro h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); font-family: var(--display); font-weight: 400; line-height: 1; }
+.analysis-intro h1 { font-size: clamp(2.625rem, 6.4vw, 5.75rem); font-family: var(--display); font-weight: 400; line-height: 1.06; letter-spacing: -.032em; margin-top: var(--s2); }
 .analysis-intro .project-label { margin-bottom: 12px; }
-.analysis-deck { font-size: 1.25rem; line-height: 1.5; color: var(--ink); margin: 10px 0 24px; max-width: 48ch; text-wrap: balance; }
+.analysis-deck { font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.5; color: var(--ink); margin: 10px 0 24px; max-width: 48ch; text-wrap: balance; }
 .analysis-intro p + p { margin-top: 14px; }
 .analysis-intro .analysis-deck { margin-top: 10px; }
-.analysis-main section > p { max-width: 66ch; }
+.analysis-main section > p { max-width: var(--reading); }
 .analysis-main h2 { margin-bottom: 16px; }
 .analysis-main section > p + p { margin-top: 14px; }
 .annotation, figcaption, .source-note { color: var(--muted); font-size: 1.0625rem; line-height: 1.75; }
@@ -39,7 +39,7 @@
 .chart-bar { fill: var(--accent); opacity: .7; }
 .chart-bar.is-active { opacity: 1; }
 .chart-hit { fill: transparent; cursor: crosshair; }
-.chart-tooltip { position: absolute; transform: translate(-50%, -100%); background: var(--button); color: var(--button-text); border-radius: 6px; padding: 6px 10px; font: 1rem/1.5 var(--mono); white-space: nowrap; pointer-events: none; z-index: 2; }
+.chart-tooltip { position: absolute; transform: translate(-50%, -100%); background: var(--button); color: var(--button-text); border-radius: var(--radius); padding: 6px 10px; font: 1rem/1.5 var(--mono); white-space: nowrap; pointer-events: none; z-index: 2; }
 .chart-readout { margin: 14px 0 9px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 1.0625rem/1.8 var(--mono); color: var(--ink); min-height: 48px; }
 .chart-controls { margin-top: 14px; }
 .chart-controls .year-label { display: flex; justify-content: space-between; font-size: 1.0625rem; }
@@ -80,7 +80,7 @@ tbody th { font-weight: 500; }
   .chart svg[role] .line { stroke-width: 6; }
 }
 @media (max-width: 560px) {
-  .analysis-deck { font-size: 1.125rem; }
+
   .analysis-intro { padding-bottom: 30px; }
   .designation-row { grid-template-columns: 135px minmax(0, 1fr); gap: 12px; }
   .designation-axis { margin-left: 147px; }
@@ -96,19 +96,64 @@ tbody th { font-weight: 500; }
 /* Relay and Resolve: a sequence of events. The line breaks where something fails, and carries on after. */
 .timeline { margin-block: var(--s4) var(--s3); max-width: 44rem; }
 .timeline li { position: relative; padding: 0 0 var(--s4) var(--s6); }
-.timeline li::before { content: ''; position: absolute; left: 0; top: 4px; box-sizing: border-box; width: 20px; height: 20px; border: 5px solid var(--accent); border-radius: 50%; background: var(--page); }
-.timeline li:not(:last-child)::after { content: ''; position: absolute; left: 8px; top: 32px; bottom: 4px; width: 4px; background: var(--accent); }
+.timeline li::before { content: ''; position: absolute; left: 0; top: 4px; box-sizing: border-box; width: 20px; height: 20px; border: 3px solid var(--accent); border-radius: 50%; background: var(--page); }
+.timeline li:not(:last-child)::after { content: ''; position: absolute; left: 9px; top: 28px; bottom: 0; width: 2px; background: var(--accent); }
 .timeline li:last-child { padding-bottom: 0; }
 .timeline li.breaks::before { border-color: var(--fail); }
 .timeline li.breaks::after { background: repeating-linear-gradient(var(--fail) 0 8px, transparent 8px 16px); }
 .timeline strong { display: block; color: var(--ink); font-size: 1.3125rem; line-height: 1.3; }
 .timeline .breaks strong { color: var(--fail-text); }
 .analysis-main h3 { margin-top: var(--s4); }
-.analysis-main h3 + p { margin-top: var(--s1); max-width: 66ch; }
-.analysis-main code { font-size: .92em; }
+.analysis-main h3 + p { margin-top: var(--s1); max-width: var(--reading); }
+.analysis-main code { font: .86em/1.5 var(--technical); color: var(--ink); background: var(--accent-soft); padding: .12em .3em; }
 .analysis-main .shot { margin: 28px 0 0; }
-.analysis-main .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.analysis-main .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .analysis-main .shot figcaption { margin-top: var(--s2); }
-.analysis-main .plain-list { max-width: 66ch; }
+.analysis-main .plain-list { max-width: var(--reading); }
 .analysis-main .plain-list li { padding-block: var(--s1); border-top: 1px solid var(--line-soft); }
 .analysis-main .shot + p { margin-top: var(--s4); }
+
+/* Keep prose at reading width and let diagrams and data use the full column. */
+.analysis-main { line-height: 1.62; }
+.analysis-main > section > h2::before {
+  content: counter(chapter, decimal-leading-zero) " /";
+  display: block;
+  margin-bottom: var(--s2);
+  font: var(--label)/1.5 var(--technical);
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.analysis-main h3 { color: var(--accent); font-size: 1.5rem; }
+.analysis-intro .analysis-deck { line-height: 1.3; color: var(--accent); }
+.analysis-main :is(figcaption, .source-note) { border-left: 2px solid var(--line); padding-left: var(--s2); max-width: 72ch; margin-top: var(--s2); }
+.analysis-main .chart { background: var(--surface); padding-block: var(--s2); }
+.analysis-main .table-scroll { border-top: 2px solid var(--accent); margin-block: var(--s4); }
+.analysis-main caption { padding-block: var(--s2); }
+.analysis-main thead { background: var(--accent-soft); }
+.analysis-main tbody tr:nth-child(even) { background: var(--surface); }
+.analysis-main :is(th, td) { vertical-align: top; padding: 12px 16px; overflow-wrap: normal; }
+.analysis-main td { min-width: 7em; }
+.analysis-main tbody th { min-width: 10em; }
+.analysis-main .table-scroll:focus-visible { outline-offset: 1px; }
+.architecture { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); margin-block: var(--s4); background: var(--surface); padding: var(--s3); border-block: 1px solid var(--line); }
+.architecture li { position: relative; line-height: 1.4; }
+.architecture strong { display: block; color: var(--accent); margin-bottom: 4px; }
+.architecture li + li::before { content: "→"; position: absolute; left: -38px; color: var(--accent); }
+.next-study { padding-block: var(--s6); }
+.next-study a { display: inline-grid; gap: var(--s1); font: clamp(1.625rem, 3.5vw, 2.5rem)/1.25 var(--display); color: var(--ink); text-decoration: none; }
+.next-study a:hover { color: var(--accent); }
+@media (min-width: 1081px) {
+  .analysis-main > section > h2::before { position: absolute; right: 100%; margin: 12px 32px 0 0; white-space: nowrap; }
+  .analysis-main > section, .analysis-intro { padding-inline: 72px; }
+  .analysis-main > section > h2 { position: relative; }
+  .analysis-main :is(.shot, .analysis-figure, .architecture) { margin-inline: -72px; }
+  .next-study { padding-inline: 72px; }
+}
+@media (max-width: 700px) {
+  .architecture { grid-template-columns: 1fr; gap: var(--s4); }
+  .architecture li + li::before { content: "↓"; top: -30px; left: 0; }
+  .analysis-main :is(th, td) { padding: 10px 6px; }
+  .analysis-main table { font-size: 1rem; }
+  .analysis-main td, .analysis-main tbody th { min-width: 0; }
+  .analysis-main .table-scroll { overflow-wrap: normal; }
+}

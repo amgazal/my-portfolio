@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="Abdallah Gazal">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f7f0">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/settings.js"></script>
   <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="site-name" href="/">Abdallah Gazal</a>
+      <a class="site-name" href="/"><img src="/assets/portrait.webp" alt="" width="44" height="44">Abdallah Gazal</a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
@@ -47,21 +47,36 @@
     <section class="intro" aria-labelledby="hello">
       <div class="wrap grid">
         <div class="intro-copy">
-          <h1 id="hello">I notice where people get stuck, then I build something that helps.</h1>
-          <p class="role">Full-stack software engineer, Cornell University, class of 2028</p>
-          <p class="lead">Hi, I’m Abdallah. I study Information Science and work at a campus IT desk. A lot of what I build starts with something I’ve seen confuse people, including me.</p>
+          <p class="role">Cornell University &nbsp; / &nbsp; Class of 2028</p>
+          <h1 id="hello">Abdallah <span>Gazal</span></h1>
+          <p class="discipline">Full-stack software engineer</p>
+          <p class="lead">I study Information Science and work at a campus IT desk. A lot of what I build starts with something I’ve seen confuse people, including me.</p>
           <div class="actions">
-            <a class="button" href="/Abdallah_Gazal_Resume.pdf">Resume</a>
+            <a class="button" href="/Abdallah_Gazal_Resume.pdf">Résumé</a>
             <a href="mailto:amg526@cornell.edu">Email</a>
             <a href="https://github.com/amgazal">GitHub</a>
             <a href="https://www.linkedin.com/in/abdallah-m-gazal">LinkedIn</a>
-            <button class="text-button" id="version-toggle" type="button" hidden>Show the short version</button>
           </div>
+          <button class="text-button" id="version-toggle" type="button" hidden>Show the short version</button>
         </div>
-        <img src="/assets/portrait.webp" alt="Abdallah Gazal" width="480" height="522">
+        <section class="console full" id="simulation" aria-labelledby="simulation-title">
+          <div class="console-head">
+            <h2 id="simulation-title">Relay <span>Queue simulation</span></h2>
+            <button class="button" id="relay-toggle" type="button" hidden>Pause</button>
+          </div>
+          <p>Crash a worker and follow its job through a retry.</p>
+          <div class="relay-board" id="relay-board" hidden>
+            <div class="queue-side"><p class="board-title">Next</p><div class="queue" id="relay-queue" aria-hidden="true"></div></div>
+            <div><p class="board-title">Workers</p><div class="lanes" id="relay-lanes"></div></div>
+            <div class="finished"><p class="board-title">Finished jobs, in order</p><div class="ledger" id="relay-ledger" aria-hidden="true"></div><p class="tally" id="relay-tally"></p></div>
+          </div>
+          <p class="visually-hidden" id="relay-live" aria-live="polite"></p>
+          <a href="#relay">Explore Relay</a>
+        </section>
       </div>
       <nav class="stops" aria-labelledby="stops-title"><div class="wrap">
-        <h2 class="stops-title" id="stops-title">Where people got stuck, and what I made</h2>
+        <h2 class="stops-title" id="stops-title">Selected work</h2>
+        <p>I notice where people get stuck, then I build something that helps.</p>
         <ul>
           <li><a class="stop" href="#resolve"><span class="moment">I don’t know how to explain what’s wrong.</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>Resolve</strong><span>An IT help desk that asks the right questions</span></span></a></li>
           <li><a class="stop" href="#fixed"><span class="moment">I reported it. Why did nobody fix it?</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>What Gets Fixed</strong><span>A study of 9,455 real bug reports</span></span></a></li>
@@ -78,8 +93,10 @@
       <section class="room shaded" id="resolve" aria-labelledby="resolve-title">
         <div class="wrap grid">
           <div class="copy">
-            <h2 id="resolve-title">I don’t know how to explain what’s wrong.</h2>
-              <p class="made"><strong>Resolve</strong> is an IT help desk that asks the right questions.</p>
+            <p class="eyebrow">01 &nbsp; / &nbsp; IT support</p>
+            <h2 id="resolve-title">Resolve</h2>
+            <p class="question">“I don’t know how to explain what’s wrong.”</p>
+            <p class="made"><strong>Resolve</strong> is an IT help desk that asks the right questions.</p>
             <p class="brief">It finds the cause one question at a time, then hands a technician the whole history. A college can run it on its own server.</p>
             <p class="full">Working at an IT desk, I kept seeing help start with the same problem: explaining what went wrong.</p>
             <p class="full">So Resolve asks one question at a time and suggests fixes. If nothing works, a technician gets the whole history, so nobody has to explain it twice. They also see what fixed it last time.</p>
@@ -107,8 +124,10 @@
       <section class="room" id="fixed" aria-labelledby="fixed-title">
         <div class="wrap grid">
           <div class="copy">
-            <h2 id="fixed-title">I reported it. Why did nobody fix it?</h2>
-              <p class="made"><strong>What Gets Fixed</strong> is a study of 9,455 real bug reports.</p>
+            <p class="eyebrow">02 &nbsp; / &nbsp; Bug report analysis</p>
+            <h2 id="fixed-title">What Gets Fixed</h2>
+            <p class="question">“I reported it. Why did nobody fix it?”</p>
+            <p class="made"><strong>What Gets Fixed</strong> is a study of 9,455 real bug reports.</p>
             <p class="brief">Reports that included the right details got fixed more often. Longer ones didn’t. I tested both on later years the models had never seen.</p>
             <p class="full">Resolve assumes that people get better help when they explain a problem well. I wanted to check that against real reports before believing it.</p>
             <p class="full">So I took bug reports that ordinary people sent to Firefox and Thunderbird, and checked which were fixed within a year. Including the right details helped. Writing more didn’t.</p>
@@ -138,20 +157,15 @@
         <div class="wrap">
           <div class="room-head">
             <div>
-              <h2 id="relay-title">The server crashed halfway through.</h2>
+              <p class="eyebrow">03 &nbsp; / &nbsp; Infrastructure</p>
+              <h2 id="relay-title">Relay</h2>
+              <p class="question">“The server crashed halfway through.”</p>
               <p class="made"><strong>Relay</strong> is a background job queue in Go and PostgreSQL.</p>
               <p class="brief">I killed its workers partway through 10,003 real jobs, and every one was accounted for.</p>
-            <p class="full">I first thought about building a service that delivers webhooks. I chose the job queue underneath one because it would teach me more about how systems fail. I left out Kafka, Kubernetes and microservices on purpose: I wanted depth, not a list of names. Resolve runs on it.</p>
-            <p class="full">Crash a worker below and watch what happens to its job. This is a simulation that follows Relay’s rules in your browser.</p>
+              <p class="full">I first thought about building a service that delivers webhooks. I chose the job queue underneath one because it would teach me more about how systems fail. I left out Kafka, Kubernetes and microservices on purpose: I wanted depth, not a list of names. Resolve runs on it.</p>
+              <p class="full"><a href="#simulation">Try the crash simulation</a> to see how Relay reassigns a job in your browser.</p>
             </div>
-            <button class="button button-small full" id="relay-toggle" type="button" hidden>Pause</button>
           </div>
-          <div class="relay-board full" id="relay-board" hidden>
-            <div class="queue-side"><p class="board-title">Next</p><div class="queue" id="relay-queue" aria-hidden="true"></div></div>
-            <div><p class="board-title">Workers</p><div class="lanes" id="relay-lanes"></div></div>
-            <div class="finished"><p class="board-title">Finished jobs, in order</p><div class="ledger" id="relay-ledger" aria-hidden="true"></div><p class="tally" id="relay-tally"></p></div>
-          </div>
-          <p class="visually-hidden" id="relay-live" aria-live="polite"></p>
           <div class="notes full">
             <div><h3>It doesn’t lose work</h3><p>I killed workers partway through 10,003 real jobs. 10,002 finished, and the last one was a job I’d set up to fail.</p></div>
             <div><h3>It’s quick</h3><p>PostgreSQL wakes the workers when there’s something to do. A new job gets picked up in about 2 ms, down from 119 on the same test machine.</p></div>
@@ -164,8 +178,10 @@
       <section class="room" id="kernel" aria-labelledby="kernel-title">
         <div class="wrap grid">
           <div class="copy">
-            <h2 id="kernel-title">It worked yesterday. What changed?</h2>
-              <p class="made"><strong>What Breaks Linux</strong> follows 954,000 changes to see which came back as bugs.</p>
+            <p class="eyebrow">04 &nbsp; / &nbsp; Kernel research</p>
+            <h2 id="kernel-title">What Breaks Linux</h2>
+            <p class="question">“It worked yesterday. What changed?”</p>
+            <p class="made"><strong>What Breaks Linux</strong> follows 954,000 changes to see which came back as bugs.</p>
             <p class="brief">On the day changes are made, a model picks out the riskiest fifth. It holds about 6 in 10 of the ones that later need a fix.</p>
             <p class="full">Relay is built on the idea that things fail. This looks at failure on a much larger scale. When a change to Linux causes a bug, the fix usually names it, so the project keeps a record of its own mistakes.</p>
             <p class="full">I built a model that picks out the riskiest fifth of changes on the day they’re made. That fifth holds 58 to 60% of the ones that later need a fix.</p>
@@ -195,8 +211,10 @@
         </div>
         <div class="wrap grid">
           <div class="copy card">
-            <h2 id="layer-title">It says 52°. Why am I freezing?</h2>
-              <p class="made"><strong>Layer</strong> turns the weather into what to wear.</p>
+            <p class="eyebrow">05 &nbsp; / &nbsp; Personal weather</p>
+            <h2 id="layer-title">Layer</h2>
+            <p class="question">“It says 52°. Why am I freezing?”</p>
+            <p class="made"><strong>Layer</strong> turns the weather into what to wear.</p>
             <p class="brief">It goes by how the weather feels to you, and covers about 3,100 colleges across the US.</p>
             <p class="full">I started it after realizing that the temperature alone doesn’t tell you what the weather will feel like.</p>
             <p class="full">You tell it whether you usually run cold or warm and what you’re heading out to do, and it tells you what to wear. Rate it later and it adjusts. If you’ll be out all day, it picks one outfit and shows when each piece comes off.</p>
@@ -234,8 +252,10 @@
       <section class="room" id="bridge" aria-labelledby="bridge-title">
         <div class="wrap grid">
           <div class="copy">
-            <h2 id="bridge-title">I have an offer. What do I do with all these forms?</h2>
-              <p class="made"><strong>Bridge</strong> walks international students through it.</p>
+            <p class="eyebrow">06 &nbsp; / &nbsp; Student resources</p>
+            <h2 id="bridge-title">Bridge</h2>
+            <p class="question">“I have an offer. What do I do with all these forms?”</p>
+            <p class="made"><strong>Bridge</strong> walks international students through it.</p>
             <p class="brief">I made it for the Stellic Pathfinders hackathon challenge. It checks an offer letter, works out the deadlines and shows who decides each step.</p>
             <p class="full">I made Bridge for the Stellic Pathfinders hackathon challenge. It grew out of how overwhelming routine forms can feel when the whole system is new to you.</p>
             <p class="full">It takes students at Cornell through the steps for an internship, OPT or a campus job. It checks an offer letter for what’s missing, works out the deadlines and shows who decides each step.</p>
@@ -256,8 +276,10 @@
       <section class="room shaded" id="beyond-the-crowds" aria-labelledby="parks-title">
         <div class="wrap grid">
           <div class="copy">
-            <h2 id="parks-title">Why is this park packed and that one empty?</h2>
-              <p class="made"><strong>Beyond the Crowds</strong> is 47 years of national park visits, and a forecast.</p>
+            <p class="eyebrow">07 &nbsp; / &nbsp; Visitation forecasts</p>
+            <h2 id="parks-title">Beyond the Crowds</h2>
+            <p class="question">“Why is this park packed and that one empty?”</p>
+            <p class="made"><strong>Beyond the Crowds</strong> is 47 years of national park visits, and a forecast.</p>
             <p class="brief">It has monthly forecasts for about 350 parks that say how sure they are.</p>
             <p class="full">While staying with my aunt in the Bronx, I noticed how much park activity varied from one place to the next. I wanted to know what was behind it.</p>
             <p class="full">So I went through 47 years of National Park Service records and built monthly forecasts for about 350 parks. Each one comes with a range, and the ranges hold up about 80% of the time, as they should.</p>

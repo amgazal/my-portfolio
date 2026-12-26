@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="Abdallah Gazal">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f7f0">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/settings.js"></script>
   <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="site-name" href="/">Abdallah Gazal</a>
+      <a class="site-name" href="/"><img src="/assets/portrait.webp" alt="" width="44" height="44">Abdallah Gazal</a>
       <nav aria-label="Main navigation">
         <a href="#lost">Crashes</a>
         <a href="#learning">Learning</a>
@@ -43,6 +43,7 @@
   <main id="main" tabindex="-1" class="analysis-main wrap">
 <header class="analysis-intro">
       <a class="back-link" href="/#resolve">Back to all projects</a>
+      <p class="eyebrow">Full-stack engineering</p>
       <h1>Resolve</h1>
       <p class="analysis-deck">An IT help desk that asks the right questions.</p>
       <p>Working at a campus IT desk, I kept seeing help start with the same problem: explaining what went wrong. Resolve asks one question at a time and suggests a fix. If nothing works, a technician gets the whole history.</p>
@@ -52,6 +53,11 @@
     <section id="lost" aria-labelledby="lost-title">
       <h2 id="lost-title">How a ticket survives a crash</h2>
       <p>Creating a ticket also starts work in the background, which runs on <a href="/projects/relay/">Relay</a>. Those are two separate systems, so either can fail between the two steps.</p>
+      <ol class="architecture" aria-label="Job flow">
+        <li><strong>Resolve</strong>Saves the ticket and note together</li>
+        <li><strong>Publisher</strong>Sends the note ID as the key</li>
+        <li><strong>Relay</strong>Checks for a matching job</li>
+      </ol>
       <ol class="timeline">
         <li><strong>The ticket and a note are saved together</strong>The note says “tell Relay about this ticket.” They’re one database transaction, so there’s never one without the other.</li>
         <li class="breaks"><strong>Relay is down</strong>The person still gets their ticket. The note waits.</li>
@@ -87,6 +93,7 @@
         <li>It doesn’t send email. Invitations are links you pass on.</li>
       </ul>
     </section>
+    <nav class="next-study" aria-label="Continue reading"><a href="/projects/what-gets-fixed/"><span class="eyebrow">Next project</span>What Gets Fixed →</a></nav>
   </main>
   <footer><div class="wrap"><span>© <span id="footer-year">2026</span> Abdallah Gazal</span><a href="/#work">Back to all projects</a></div></footer>
 </body>

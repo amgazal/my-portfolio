@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="Abdallah Gazal">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f7f0">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/settings.js"></script>
   <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="site-name" href="/">Abdallah Gazal</a>
+      <a class="site-name" href="/"><img src="/assets/portrait.webp" alt="" width="44" height="44">Abdallah Gazal</a>
       <nav aria-label="Main navigation">
         <a href="#crash">Crashes</a>
         <a href="#decisions">Decisions</a>
@@ -42,6 +42,7 @@
   <main id="main" tabindex="-1" class="analysis-main wrap">
 <header class="analysis-intro">
       <a class="back-link" href="/#relay">Back to all projects</a>
+      <p class="eyebrow">Distributed jobs</p>
       <h1>Relay</h1>
       <p class="analysis-deck">A job queue that doesn’t lose the work.</p>
       <p>Apps hand Relay work that has to finish, such as sending an email or building a report. It keeps the job, gives it to a worker, tries again if something goes wrong, and hands it to someone else if the worker dies.</p>
@@ -50,6 +51,11 @@
     </header>
     <section id="crash" aria-labelledby="crash-title">
       <h2 id="crash-title">What happens when a worker dies</h2>
+      <ol class="architecture" aria-label="Job flow">
+        <li><strong>Application</strong>Submits a job</li>
+        <li><strong>PostgreSQL</strong>Stores state and history</li>
+        <li><strong>Worker</strong>Renews a 30-second claim</li>
+      </ol>
       <ol class="timeline">
         <li><strong>A worker claims the job</strong>PostgreSQL marks it as running for the next 30 seconds and gives this claim its own token. While the worker is alive, it keeps renewing the claim.</li>
         <li class="breaks"><strong>The worker dies halfway</strong>It can’t tell anyone. The renewals just stop.</li>
@@ -98,6 +104,7 @@
         <li>The clients install from GitHub, not from npm or PyPI.</li>
       </ul>
     </section>
+    <nav class="next-study" aria-label="Continue reading"><a href="/projects/resolve/"><span class="eyebrow">Next project</span>Resolve →</a></nav>
   </main>
   <footer><div class="wrap"><span>© <span id="footer-year">2026</span> Abdallah Gazal</span><a href="/#work">Back to all projects</a></div></footer>
 </body>
