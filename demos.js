@@ -314,28 +314,32 @@
     draw();
   }
 
-  /* What Breaks Linux: measured rates from the analysis, one table for every part and size. */
-  function kernel() {
-    const area = $('kernel-area'), lines = $('kernel-lines');
-    const squares = Array.from({ length: 100 }, () => $('kernel-hundred').appendChild(el('i')));
-    const show = (rate, count) => {
-      const hits = Math.round(rate);
-      squares.forEach((square, i) => square.classList.toggle('hit', i < hits));
-      $('kernel-result').textContent = `${rate < 1 ? 'Fewer than 1' : hits} in 100 needed a fix within a year`;
-      $('kernel-basis').textContent = `Based on ${count.toLocaleString('en-US')} real changes${count < 200 ? ', so take it loosely' : ''}.`;
-    };
-    show(14.9, 2993);
-    fetch('/projects/what-breaks-linux/rates.v1.json').then(response => response.json()).then(data => {
-      const words = data.lines.map(range => (range.includes('+') ? 'More than 1,000 lines' : `${range.replace('-', ' to ').replace('1000', '1,000')} lines`));
-      const last = names => names.sort((a, b) => a.startsWith('Everything') - b.startsWith('Everything') || a.localeCompare(b));
-      area.replaceChildren(...last(Object.keys(data.rates)).map(name => new Option(name)));
-      lines.replaceChildren(...words.map((name, i) => new Option(name, i)));
-      area.value = 'Core kernel'; lines.value = '3';
-      const draw = () => show(...data.rates[area.value][lines.value]);
-      $('kernel-demo').addEventListener('input', draw);
+  /* What Gets Fixed: the study's own rules and rates, run on whatever the visitor types. */
+  function fixed() {
+    const form = $('fixed-demo'), text = $('fixed-text'), swap = $('fixed-swap');
+    const items = [...$('fixed-items').children];
+    const vague = text.value;
+    const clear = 'Since the last update, Firefox freezes on the map.\n\n1. Open https://example.com/map\n2. Zoom in twice\n\nI expected the map to zoom. The whole window stops responding instead.';
+    fetch('/projects/what-gets-fixed/study.v1.json').then(response => response.json()).then(study => {
+      const rules = study.essentials.map(rule => new RegExp(rule, 'im'));
+      const draw = () => {
+        const has = rules.map(rule => rule.test(text.value));
+        items.forEach((item, i) => {
+          item.classList.toggle('has', has[i]);
+          item.querySelector('.visually-hidden')?.remove();
+          item.append(el('span', 'visually-hidden', has[i] ? ', included' : ', missing'));
+        });
+        const count = has.filter(Boolean).length;
+        const result = `About ${Math.round(study.rates[Math.min(count, study.rates.length - 1)])} in 100 like this got fixed`;
+        if ($('fixed-result').textContent !== result) $('fixed-result').textContent = result;
+        swap.textContent = text.value === clear ? 'Show me the vague one' : 'Show me a clearer one';
+      };
+      text.addEventListener('input', draw);
+      swap.addEventListener('click', () => { text.value = text.value === clear ? vague : clear; draw(); });
+      swap.hidden = false;
       draw();
-    }).catch(() => { area.disabled = lines.disabled = true; });
-    $('kernel-demo').addEventListener('submit', event => event.preventDefault());
+    }).catch(() => { text.readOnly = true; });
+    form.addEventListener('submit', event => event.preventDefault());
   }
 
   /* Donyma: both load times, played back in real time. */
@@ -352,7 +356,9 @@
     });
   }
 
-  [relay, resolve, layer, kernel, race].forEach(start => {
+  // Project pages carry only their own piece.
+  const pieces = { 'relay-board': relay, 'resolve-demo': resolve, 'layer-demo': layer, 'fixed-demo': fixed, 'race-play': race };
+  Object.entries(pieces).filter(([id]) => $(id)).forEach(([, start]) => {
     try { start(); } catch (error) { console.error(error); }
   });
 })();

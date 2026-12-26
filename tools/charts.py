@@ -1,6 +1,6 @@
 """Write the static charts on the project pages from the analysis repositories' reports.
 
-    python3 tools/charts.py ../national-parks-visitation-analysis ../what-breaks-linux
+    python3 tools/charts.py ../national-parks-visitation-analysis ../what-breaks-linux ../what-gets-fixed
 
 Charts are plain SVG that take their colors from the page, so they follow the theme and need no script.
 """
@@ -94,7 +94,24 @@ def kernel(repo):
     (ROOT / "projects/what-breaks-linux/rates.v1.json").write_text(json.dumps(source, separators=(",", ":")))
 
 
+def fixed(repo):
+    page, reports = ROOT / "projects/what-gets-fixed/index.html", repo / "reports"
+    table = rows(reports / "essentials.csv")
+    chart = Chart("Reports fixed within a year: 9 in 100 with none of the five details, 11 with one, 13 with two, 12 with three or more", (-.3, 3.3), (0, 18)).grid([0, 5, 10, 15]).ticks([(0, "None"), (1, "One"), (2, "Two"), (3, "Three or more")])
+    for r in table:
+        x, low, high, y = chart.px(r["essentials"]), chart.py(r["low"] * 100), chart.py(r["high"] * 100), chart.py(r["adjusted"] * 100)
+        chart.parts.append(f'<path class="line quiet" d="M{x:.1f} {low:.1f} V{high:.1f}"/><circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="9"/><text class="end main" x="{x + 16:.1f}" y="{y + 6:.1f}">{r["adjusted"] * 100:.0f}</text>')
+    put(page, "details-chart", chart.done())
+    size = rows(reports / "length.csv")
+    spot = {r["words"]: i for i, r in enumerate(size)}
+    chart = Chart("Reports fixed within a year by length: flat at about 10 in 100 from 15 words to 400", (0, 5), (0, 18)).grid([0, 5, 10, 15]).ticks([(i, f"{int(w)} words" if not i else int(w)) for w, i in spot.items()])
+    chart.band([(spot[r["words"]], r["low"] * 100) for r in size], [(spot[r["words"]], r["high"] * 100) for r in size]).line([(spot[r["words"]], r["rate"] * 100) for r in size], "main", "Fixed")
+    put(page, "length-chart", chart.done())
+
+
 if __name__ == "__main__":
     parks(Path(sys.argv[1]))
     if len(sys.argv) > 2:
         kernel(Path(sys.argv[2]))
+    if len(sys.argv) > 3:
+        fixed(Path(sys.argv[3]))

@@ -1,6 +1,10 @@
 # Abdallah Gazal, portfolio
 
-A lightweight software-engineering portfolio built with HTML, CSS, and vanilla JavaScript. No build step or runtime dependencies.
+**[amgazal.com](https://amgazal.com)**. I notice where people get stuck, then I build something that helps, so each project here opens with the moment someone gets stuck. On the home page a line runs from that moment to what I made, with one piece out of place. Point at it and the piece goes back.
+
+It's plain HTML, CSS and JavaScript. There is no build step and nothing to install.
+
+![The home page: six moments where people get stuck, each with the project that came from it](docs/home.png)
 
 ## Preview locally
 
@@ -15,12 +19,12 @@ Open http://localhost:8000.
 - `index.html`: home page content and metadata. It reads fully without JavaScript.
 - `settings.js`: a visitor's page settings, applied before the first paint.
 - `styles.css`: shared colors, type and layout in light and dark. One palette throughout: neutral grounds, a single navy accent, and orange only for failure. Projects alternate between the two grounds. All spacing comes from one scale (8, 16, 24, 32, 48, 64, 96), and text keeps at least 7:1 contrast (WCAG AAA).
-- `script.js`: shared theme preference and section navigation.
+- `script.js`: the Display panel in the header, and section navigation.
 - `demos.js`: the home page interactions, each independent of the others.
   - **Relay** is a simplified model of claims, lease expiry and retries. It is not connected to the Go service.
   - **Resolve** uses the Wi-Fi question tree and first suggested fixes from the Resolve repository.
   - **Layer** uses the comfort offsets, activity adjustments and temperature bands from the Layer repository.
-  - **What Breaks Linux** reads measured rates from `projects/what-breaks-linux/rates.v1.json`.
+  - **What Gets Fixed** runs the study's own rules and rates, from `projects/what-gets-fixed/study.v1.json`, on whatever the visitor types. Nothing is sent anywhere.
   - **Load times** replays the 3.0 and 2.4 second measurements at real speed.
 - `assets/`: self-hosted Young Serif and Alegreya Sans fonts (SIL Open Font License), portrait and five of Layer's landscapes, credited on the page.
 - `Abdallah_Gazal_Resume.pdf`: the only resume PDF; every resume link uses this filename.
@@ -28,13 +32,13 @@ Open http://localhost:8000.
 
 ### Visitors set the page up
 
-The sentence near the top of the home page lets a visitor choose the full or short version, light, dark or high-contrast colors, the text size and spacing, and whether anything moves. `settings.js` runs before the first paint and puts the choices on `<html>`; the "Settings" section of `styles.css` has the rules. Choices are kept in the browser and apply to every page.
+**Display**, in the header of every page, lets a visitor choose the full or short version, light, dark or high-contrast colors, the text size and spacing, and whether anything moves. `settings.js` runs before the first paint and puts the choices on `<html>`; the "Settings" section of `styles.css` has the rules. Choices are kept in the browser and apply to every page.
 
 Defaults follow the device: color scheme, contrast and reduced motion.
 
 ### Motion
 
-- Nothing moves by itself. The Relay model waits for Start, and the project drawings move once when someone points at or tabs to them.
+- Nothing moves by itself. The Relay model waits for Start, and a broken line mends itself once when someone points at or tabs to it.
 - With motion set to never, or reduced motion on the device, nothing moves at all. The Relay model runs one event per press of Next step.
 - Nothing flashes.
 
@@ -44,17 +48,22 @@ The target is WCAG 2.2, level AAA where it applies to a page like this: 7:1 text
 
 The site is deployed through GitHub Pages at https://amgazal.com.
 
-## What Breaks Linux
+## Project pages
 
-`/projects/what-breaks-linux/` is the write-up. The analysis behind it, with its tests and results, is in [what-breaks-linux](https://github.com/amgazal/what-breaks-linux).
+| Page | Analysis, tests and results |
+| --- | --- |
+| [What Gets Fixed](https://amgazal.com/projects/what-gets-fixed/) | [what-gets-fixed](https://github.com/amgazal/what-gets-fixed) |
+| [What Breaks Linux](https://amgazal.com/projects/what-breaks-linux/) | [what-breaks-linux](https://github.com/amgazal/what-breaks-linux) |
+| [Beyond the Crowds](https://amgazal.com/projects/beyond-the-crowds/) | [national-parks-visitation-analysis](https://github.com/amgazal/national-parks-visitation-analysis) |
 
-`tools/charts.py` writes the static charts on both project pages from the analysis reports:
+`tools/charts.py` draws the static charts on these pages from the analysis repositories' reports:
 
 ```sh
-python3 tools/charts.py ../national-parks-visitation-analysis ../what-breaks-linux
+python3 tools/charts.py ../national-parks-visitation-analysis ../what-breaks-linux ../what-gets-fixed
+python3 ../what-gets-fixed/scripts/web.py projects/what-gets-fixed/study.v1.json
 ```
 
-## Beyond the Crowds
+### Beyond the Crowds data
 
 The project card links to `/projects/beyond-the-crowds/`, a static analysis page
 using the existing shared theme, typography, header and navigation script.

@@ -1,42 +1,51 @@
 (() => {
   'use strict';
 
+  /* "Display" in the header: how much to show, colors, text and motion. Built here so every page has the same one. */
   const settings = window.pageSettings;
-  const toggle = document.querySelector('#theme-toggle');
-  const form = document.querySelector('#setup');
-
-  toggle.addEventListener('click', () => settings.set('theme', settings.get('theme') === 'light' ? 'dark' : 'light'));
-  toggle.hidden = false;
-
-  /* The sentence near the top of the home page. */
-  const picks = form ? [...form.querySelectorAll('select')] : [];
-  const reset = document.querySelector('#setup-reset');
-  const says = {
-    version: { full: 'Showing the full story.', short: 'Showing the short version.' },
-    theme: { light: 'Light colors on.', dark: 'Dark colors on.', contrast: 'High-contrast colors on.' },
-    text: { regular: 'Regular text.', large: 'Large text.', larger: 'Extra large text.', spaced: 'Widely spaced text.' },
-    motion: { use: 'Things move only when you use them.', auto: 'Demos can start on their own.', never: 'Nothing on this page will move.' }
+  const toggle = document.querySelector('#display-toggle');
+  const groups = [
+    ['version', 'How much to show', { full: 'Full story', short: 'Short version' }],
+    ['theme', 'Colors', { light: 'Light', dark: 'Dark', contrast: 'High contrast' }],
+    ['text', 'Text', { regular: 'Regular', large: 'Large', larger: 'Largest', spaced: 'Spaced' }],
+    ['motion', 'Movement', { use: 'When I use it', auto: 'On its own', never: 'None' }]
+  ].filter(([name]) => name !== 'version' || document.querySelector('.brief'));
+  const make = (tag, props, ...inside) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...inside);
+    return node;
   };
+  const reset = make('button', { type: 'button', className: 'text-button', textContent: 'Put it back' });
+  const panel = make('form', { className: 'display-panel', id: 'display-panel', hidden: true },
+    ...groups.map(([name, title, options]) => make('fieldset', {}, make('legend', { textContent: title }),
+      make('div', { className: 'choices' }, ...Object.entries(options).map(([value, label]) =>
+        make('label', {}, make('input', { type: 'radio', name, value }), make('span', { textContent: label })))))), reset);
+  panel.setAttribute('aria-label', 'Display');
+  const holder = make('div', { className: 'display' });
+  toggle.replaceWith(holder);
+  holder.append(toggle, panel);
+  toggle.setAttribute('aria-controls', panel.id);
+
   function show() {
-    toggle.textContent = settings.get('theme') === 'light' ? 'Dark mode' : 'Light mode';
-    picks.forEach(pick => { pick.value = settings.get(pick.name); });
-    if (reset) reset.hidden = !settings.changed();
+    groups.forEach(([name]) => { panel.elements[name].value = settings.get(name); });
+    reset.hidden = !settings.changed();
   }
-  picks.forEach(pick => pick.addEventListener('change', () => {
-    // A bigger page or a shorter one must not carry the sentence out of view.
-    const before = pick.getBoundingClientRect().top;
-    settings.set(pick.name, pick.value);
-    scrollBy({ top: pick.getBoundingClientRect().top - before, behavior: 'instant' });
-    document.querySelector('#setup-live').textContent = says[pick.name][pick.value];
-  }));
-  form?.addEventListener('submit', event => event.preventDefault());
-  reset?.addEventListener('click', () => {
-    settings.reset();
-    picks[0].focus();
-    document.querySelector('#setup-live').textContent = 'The page is back to how it started.';
+  function open(wanted) {
+    panel.hidden = !wanted;
+    toggle.setAttribute('aria-expanded', wanted);
+  }
+  toggle.addEventListener('click', () => open(panel.hidden));
+  panel.addEventListener('change', event => settings.set(event.target.name, event.target.value));
+  panel.addEventListener('submit', event => event.preventDefault());
+  reset.addEventListener('click', () => { settings.reset(); toggle.focus(); });
+  holder.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); }
   });
+  holder.addEventListener('focusout', event => { if (event.relatedTarget && !holder.contains(event.relatedTarget)) open(false); });
+  document.addEventListener('pointerdown', event => { if (!holder.contains(event.target)) open(false); });
   addEventListener('settings', show);
-  if (form) form.hidden = false;
+  open(false);
+  toggle.hidden = false;
   show();
 
   const links = [...document.querySelectorAll('.site-header nav a')];

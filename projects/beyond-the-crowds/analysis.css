@@ -25,6 +25,8 @@
 .line.main { stroke: var(--accent); }
 .line.other { stroke: var(--fail-text); }
 .line.quiet { stroke: var(--muted); stroke-dasharray: 2 8; }
+.dot { fill: var(--accent); }
+.analysis-main .fixed-demo { margin-block: 24px 16px; }
 .band { fill: var(--muted); opacity: .22; }
 .end { font: 700 1.125rem 'Alegreya Sans', sans-serif; }
 .end.main { fill: var(--accent); }
