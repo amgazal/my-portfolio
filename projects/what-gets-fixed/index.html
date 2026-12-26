@@ -45,8 +45,8 @@
           <a class="back-link" href="/#fixed">Back to all projects</a>
           <h1>What Gets Fixed</h1>
           <p class="analysis-deck">Does explaining a problem well change whether anyone fixes it?</p>
-          <p>I work at a campus IT desk, where help often starts with the same struggle: explaining what went wrong. I built <a href="/#resolve">Resolve</a> to pull the useful details out of people one question at a time. It rests on a hunch that those details matter.</p>
-          <p>Some software projects keep public records of every problem people report and what happened to it. So I could check.</p>
+          <p>I work at a campus IT desk, where help often starts with the same struggle: explaining what went wrong. I built <a href="/#resolve">Resolve</a> to pull the useful details out of people one question at a time. It assumes those details matter.</p>
+          <p>Some software projects keep public records of every problem people report and what happened to it. So I could check that assumption.</p>
           <div class="project-links"><a href="https://github.com/amgazal/what-gets-fixed">View the code</a><a href="https://github.com/amgazal/what-gets-fixed/tree/main/reports">All the results</a></div>
         </header>
         <section id="try" aria-labelledby="try-title">
@@ -73,7 +73,7 @@
             <div class="chart"><!-- details-chart --><svg viewBox="0 0 860 420" role="img" aria-label="Reports fixed within a year: 9 in 100 with none of the five details, 11 with one, 13 with two, 12 with three or more"><line class="chart-grid" x1="72" x2="710" y1="364.0" y2="364.0"/><text class="chart-label" x="62" y="370.0" text-anchor="end">0%</text><line class="chart-grid" x1="72" x2="710" y1="268.4" y2="268.4"/><text class="chart-label" x="62" y="274.4" text-anchor="end">5%</text><line class="chart-grid" x1="72" x2="710" y1="172.9" y2="172.9"/><text class="chart-label" x="62" y="178.9" text-anchor="end">10%</text><line class="chart-grid" x1="72" x2="710" y1="77.3" y2="77.3"/><text class="chart-label" x="62" y="83.3" text-anchor="end">15%</text><text class="chart-label" x="125.2" y="406" text-anchor="middle">None</text><text class="chart-label" x="302.4" y="406" text-anchor="middle">One</text><text class="chart-label" x="479.6" y="406" text-anchor="middle">Two</text><text class="chart-label" x="656.8" y="406" text-anchor="middle">Three or more</text><path class="line quiet" d="M125.2 212.4 V179.8"/><circle class="dot" cx="125.2" cy="197.2" r="9"/><text class="end main" x="141.2" y="203.2">9</text><path class="line quiet" d="M302.4 181.1 V141.9"/><circle class="dot" cx="302.4" cy="162.0" r="9"/><text class="end main" x="318.4" y="168.0">11</text><path class="line quiet" d="M479.6 146.9 V71.4"/><circle class="dot" cx="479.6" cy="109.8" r="9"/><text class="end main" x="495.6" y="115.8">13</text><path class="line quiet" d="M656.8 207.9 V50.4"/><circle class="dot" cx="656.8" cy="125.9" r="9"/><text class="end main" x="672.8" y="131.9">12</text></svg><!-- /details-chart --></div>
             <figcaption>Reports fixed within a year, out of 100, by how many of the five details they included. Lines show the 95% interval. Reports are compared with others about the same kind of problem.</figcaption>
           </figure>
-          <p>Each detail raised the odds of a fix by about 23%. That held for Firefox alone, for Thunderbird alone, and for earlier and later years. Only 228 reports had three or more, so the last point is uncertain.</p>
+          <p>Each additional detail went with about 23% higher odds of a fix. That held for Firefox alone, for Thunderbird alone, and for earlier and later years. Only 228 reports had three or more, so the last point is uncertain.</p>
         </section>
         <section id="length" aria-labelledby="length-title">
           <h2 id="length-title">Writing more doesn’t</h2>
@@ -85,10 +85,10 @@
         </section>
         <section id="model" aria-labelledby="model-title">
           <h2 id="model-title">What’s broken matters more</h2>
-          <p>Next I asked whether a model could tell, on the day, which reports would be fixed. Each one learned from older reports, then ranked newer ones it had never seen. A score of 0.5 is a coin flip and 1 is perfect.</p>
-          <section class="table-scroll" aria-label="Model scores" tabindex="0"><table><caption>How well each model ranked new reports (ROC AUC)</caption><thead><tr><th scope="col">What the model could see</th><th scope="col">2022</th><th scope="col">2023 to March 2024</th></tr></thead><tbody><tr><th scope="row">How long the report is</th><td>0.50</td><td>0.49</td></tr><tr><th scope="row">Which details it includes</th><td>0.53</td><td>0.55</td></tr><tr><th scope="row">Every word</th><td>0.71</td><td>0.67</td></tr></tbody></table></section>
+          <p>Next I asked whether a model could tell, on the day, which reports would be fixed. Each one learned from older reports, then ranked newer ones it had never seen. Every model also knew the product and operating system. A score of 0.5 is a coin flip and 1 is perfect.</p>
+          <section class="table-scroll" aria-label="Model scores" tabindex="0"><table><caption>How well each model ranked new reports (ROC AUC)</caption><thead><tr><th scope="col">What the model could see</th><th scope="col">2022</th><th scope="col">2023 to March 2024</th></tr></thead><tbody><tr><th scope="row">Its length</th><td>0.50</td><td>0.49</td></tr><tr><th scope="row">Its length, the five details and six other habits, such as being polite</th><td>0.53</td><td>0.55</td></tr><tr><th scope="row">Every word</th><td>0.71</td><td>0.67</td></tr></tbody></table></section>
           <p>Reading every word works best because the words say what the problem is about. Reports about PDFs, menus and themes were fixed more often. Missing email and trouble signing in were fixed less.</p>
-          <p>So the hunch holds, and the effect is modest. Asking good questions is worth it, and it won’t rescue a problem nobody is working on.</p>
+          <p>So the assumption holds, and the effect is modest. Asking good questions is worth it, and it won’t rescue a problem nobody is working on.</p>
         </section>
         <section id="how" aria-labelledby="how-title">
           <h2 id="how-title">Two ways this nearly fooled me</h2>

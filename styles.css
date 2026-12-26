@@ -105,6 +105,7 @@ img, svg { display: block; max-width: 100%; }
 .intro-copy { display: grid; gap: var(--s3); }
 .intro-copy .lead { max-width: 50ch; color: var(--text); }
 .intro h1 { max-width: 20ch; }
+.role { font-weight: 700; color: var(--accent); }
 .intro img { width: 100%; height: auto; border-radius: 4px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); padding-top: var(--s1); }
 .actions a:not(.button) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
@@ -218,6 +219,13 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
 .essentials li.has::after { content: ''; position: absolute; left: 7px; top: 13px; width: 5px; height: 10px; border: solid var(--button-text); border-width: 0 2.5px 2.5px 0; rotate: 42deg; }
 .fixed-demo .result { margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line-soft); font: 400 1.625rem/1.2 var(--display); color: var(--ink); }
 
+/* What Breaks Linux */
+.kernel-demo { padding: var(--s4); background: var(--surface); border: 1px solid var(--line-soft); border-radius: 6px; }
+.hundred { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; margin-block: var(--s3); }
+.hundred i { aspect-ratio: 1; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--control); }
+.hundred i.on { background: var(--fail); box-shadow: none; }
+.kernel-demo .result { font: 400 1.625rem/1.2 var(--display); color: var(--ink); }
+
 /* Bridge */
 .letter { border: 1px solid var(--line-soft); border-radius: 6px; overflow: hidden; background: var(--surface); }
 .paper { display: grid; gap: var(--s2); padding: var(--s4) var(--s4) var(--s6); font-size: 1.25rem; line-height: 1.8; }
@@ -293,7 +301,8 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .ledger { grid-template-columns: repeat(12, 1fr); }
   .resolve-demo, .layer-demo, .fixed-demo { grid-template-columns: minmax(0, 1fr); }
   .ask { min-height: 0; }
-  .ask, .handoff, .card, .pane, .fixed-demo, .parks-demo { padding: var(--s3); }
+  .ask, .handoff, .card, .pane, .fixed-demo, .kernel-demo, .parks-demo { padding: var(--s3); }
+  .hundred { gap: 4px; }
   .parks-demo text { font-size: 28px; }
   .parks-demo text.end-label { transform: translate(-46px, -22px); }
 }
@@ -316,6 +325,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   --page: #000; --surface: #000; --surface-strong: #000; --ink: #fff; --text: #fff; --muted: #fff;
   --line: #fff; --line-soft: #fff; --control: #fff; --accent: #ffe14d; --accent-soft: #333; --fail: #ff9d75; --fail-text: #ffb598; --button-text: #000;
 }
+[data-theme="contrast"] .timeline li::before { border-color: #fff; }
 [data-theme="contrast"] :is(.card, .pane, .handoff, .track, .paper mark) { border: 1px solid #fff; }
 [data-theme="contrast"] a { text-decoration-thickness: 2px; }
 
@@ -342,7 +352,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
   .cell { border: 1px solid CanvasText; }
-  .mend, .essentials li::before { forced-color-adjust: none; }
+  .mend, .essentials li::before, .hundred i, .timeline li::before { forced-color-adjust: none; }
   .cell.done, .cell.recovered, .job, .race-bar i { forced-color-adjust: none; }
   .choices input:checked + span { forced-color-adjust: none; }
 }

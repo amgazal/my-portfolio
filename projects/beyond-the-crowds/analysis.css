@@ -92,3 +92,23 @@ tbody th { font-weight: 500; }
 @media (max-width: 560px) {
   .model-results { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); }
 }
+
+/* Relay and Resolve: a sequence of events. The line breaks where something fails, and carries on after. */
+.timeline { margin-block: var(--s4) var(--s3); max-width: 44rem; }
+.timeline li { position: relative; padding: 0 0 var(--s4) var(--s6); }
+.timeline li::before { content: ''; position: absolute; left: 0; top: 4px; box-sizing: border-box; width: 20px; height: 20px; border: 5px solid var(--accent); border-radius: 50%; background: var(--page); }
+.timeline li:not(:last-child)::after { content: ''; position: absolute; left: 8px; top: 32px; bottom: 4px; width: 4px; background: var(--accent); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li.breaks::before { border-color: var(--fail); }
+.timeline li.breaks::after { background: repeating-linear-gradient(var(--fail) 0 8px, transparent 8px 16px); }
+.timeline strong { display: block; color: var(--ink); font-size: 1.3125rem; line-height: 1.3; }
+.timeline .breaks strong { color: var(--fail-text); }
+.analysis-main h3 { margin-top: var(--s4); }
+.analysis-main h3 + p { margin-top: var(--s1); max-width: 66ch; }
+.analysis-main code { font-size: .92em; }
+.analysis-main .shot { margin: 28px 0 0; }
+.analysis-main .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.analysis-main .shot figcaption { margin-top: var(--s2); }
+.analysis-main .plain-list { max-width: 66ch; }
+.analysis-main .plain-list li { padding-block: var(--s1); border-top: 1px solid var(--line-soft); }
+.analysis-main .shot + p { margin-top: var(--s4); }

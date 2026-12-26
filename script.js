@@ -44,6 +44,16 @@
   holder.addEventListener('focusout', event => { if (event.relatedTarget && !holder.contains(event.relatedTarget)) open(false); });
   document.addEventListener('pointerdown', event => { if (!holder.contains(event.target)) open(false); });
   addEventListener('settings', show);
+
+  // The same choice as "How much to show", next to the resume where someone in a hurry will see it.
+  const version = document.querySelector('#version-toggle');
+  if (version) {
+    const label = () => { version.textContent = settings.get('version') === 'short' ? 'Show the full story' : 'Show the short version'; };
+    version.addEventListener('click', () => settings.set('version', settings.get('version') === 'short' ? 'full' : 'short'));
+    addEventListener('settings', label);
+    version.hidden = false;
+    label();
+  }
   open(false);
   toggle.hidden = false;
   show();

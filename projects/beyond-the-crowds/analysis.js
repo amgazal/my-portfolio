@@ -126,7 +126,9 @@
         const dot = document.createElement('span'); dot.className = 'designation-dot'; dot.style.left = `${position(row.median)}%`;
         plot.append(interval, dot); button.append(label, plot);
         const description = `${row.name} · ${row.units} units · Median ${number(row.median)} visits/year · Middle 50%: ${number(row.q1)}–${number(row.q3)}`;
-        button.setAttribute('aria-label', description);
+        const spoken = document.createElement('span'); spoken.className = 'visually-hidden';
+        spoken.textContent = `, median ${number(row.median)} visits a year, middle half ${number(row.q1)} to ${number(row.q3)}`;
+        label.append(spoken);
         button.addEventListener('click', () => {
           container.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
           $('designation-readout').textContent = description;

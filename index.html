@@ -48,12 +48,14 @@
       <div class="wrap grid">
         <div class="intro-copy">
           <h1 id="hello">I notice where people get stuck, then I build something that helps.</h1>
-          <p class="lead">Hi, I’m Abdallah. I’m a software engineer studying Information Science at Cornell, and I work at a campus IT desk. A lot of what I build starts with something I’ve seen confuse people, including me.</p>
+          <p class="role">Full-stack software engineer, Cornell University, class of 2028</p>
+          <p class="lead">Hi, I’m Abdallah. I study Information Science and work at a campus IT desk. A lot of what I build starts with something I’ve seen confuse people, including me.</p>
           <div class="actions">
             <a class="button" href="/Abdallah_Gazal_Resume.pdf">Resume</a>
             <a href="mailto:amg526@cornell.edu">Email</a>
             <a href="https://github.com/amgazal">GitHub</a>
             <a href="https://www.linkedin.com/in/abdallah-m-gazal">LinkedIn</a>
+            <button class="text-button" id="version-toggle" type="button" hidden>Show the short version</button>
           </div>
         </div>
         <img src="/assets/portrait.webp" alt="Abdallah Gazal" width="480" height="522">
@@ -64,6 +66,7 @@
           <li><a class="stop" href="#resolve"><span class="moment">I don’t know how to explain what’s wrong.</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>Resolve</strong><span>An IT help desk that asks the right questions</span></span></a></li>
           <li><a class="stop" href="#fixed"><span class="moment">I reported it. Why did nobody fix it?</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>What Gets Fixed</strong><span>A study of 9,455 real bug reports</span></span></a></li>
           <li><a class="stop" href="#relay"><span class="moment">The server crashed halfway through.</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>Relay</strong><span>A job queue that doesn’t lose the work</span></span></a></li>
+          <li><a class="stop" href="#kernel"><span class="moment">It worked yesterday. What changed?</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>What Breaks Linux</strong><span>A study of 954,000 changes to Linux</span></span></a></li>
           <li><a class="stop" href="#layer"><span class="moment">It says 52°. Why am I freezing?</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>Layer</strong><span>Weather turned into what to wear</span></span></a></li>
           <li><a class="stop" href="#bridge"><span class="moment">I have an offer. What do I do with all these forms?</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>Bridge</strong><span>The steps to an internship on a student visa</span></span></a></li>
           <li><a class="stop" href="#beyond-the-crowds"><span class="moment">Why is this park packed and that one empty?</span><span class="mend" aria-hidden="true"><i></i><i></i><i></i></span><span class="answer-to"><strong>Beyond the Crowds</strong><span>Forecasts for about 350 national park sites</span></span></a></li>
@@ -82,7 +85,7 @@
             <p class="full">So Resolve asks one question at a time and suggests fixes. If nothing works, a technician gets the whole history, so nobody has to explain it twice.</p>
             <p class="full">A college or small company can run the whole thing on its own server. Accounts, tickets and background jobs all stay there, with my own job queue doing the work behind it.</p>
             <p class="stack full">React, TypeScript, Node.js, PostgreSQL, Docker</p>
-            <div class="links"><a href="https://resolve.amgazal.com/">Live demo<span class="visually-hidden">, Resolve</span></a><a href="https://github.com/amgazal/Resolve">Code<span class="visually-hidden">, Resolve</span></a><a href="https://github.com/amgazal/Resolve/blob/main/docs/SELF_HOSTING.md">Run your own<span class="visually-hidden">, Resolve</span></a></div>
+            <div class="links"><a href="https://resolve.amgazal.com/">Live demo<span class="visually-hidden">, Resolve</span></a><a href="/projects/resolve/">How it works<span class="visually-hidden">, Resolve</span></a><a href="https://github.com/amgazal/Resolve">Code<span class="visually-hidden">, Resolve</span></a><a href="https://github.com/amgazal/Resolve/blob/main/docs/SELF_HOSTING.md">Run your own<span class="visually-hidden">, Resolve</span></a></div>
           </div>
           <div class="full">
             <div class="demo resolve-demo" id="resolve-demo">
@@ -107,7 +110,7 @@
             <h2 id="fixed-title">I reported it. Why did nobody fix it?</h2>
               <p class="made"><strong>What Gets Fixed</strong> is a study of 9,455 real bug reports.</p>
             <p class="brief">Reports that included the right details got fixed more often. Longer ones didn’t. I tested both on later years the models had never seen.</p>
-            <p class="full">Resolve is built on a hunch: people get better help when they explain a problem well. I wanted to know if that’s true.</p>
+            <p class="full">Resolve assumes that people get better help when they explain a problem well. I wanted to check that against real reports before believing it.</p>
             <p class="full">So I took bug reports that ordinary people sent to Firefox and Thunderbird, and checked which were fixed within a year. Including the right details helped. Writing more didn’t.</p>
             <p class="full">The honest part: what was broken mattered a good deal more than how well anyone explained it.</p>
             <p class="stack full">Python, pandas, scikit-learn, logistic regression, text features</p>
@@ -138,7 +141,8 @@
               <h2 id="relay-title">The server crashed halfway through.</h2>
               <p class="made"><strong>Relay</strong> is a background job queue in Go and PostgreSQL.</p>
               <p class="brief">I killed its workers partway through 10,003 real jobs, and every one was accounted for.</p>
-            <p class="full">I built it to handle work reliably even when workers crash, and Resolve runs on it. Crash a worker below and watch what happens to its job.</p>
+            <p class="full">I first thought about building a service that delivers webhooks. I chose the job queue underneath one because it would teach me more about how systems fail. I left out Kafka, Kubernetes and microservices on purpose: I wanted depth, not a list of names. Resolve runs on it.</p>
+            <p class="full">Crash a worker below and watch what happens to its job. This is a simulation that follows Relay’s rules in your browser.</p>
             </div>
             <button class="button button-small full" id="relay-toggle" type="button" hidden>Pause</button>
           </div>
@@ -151,9 +155,33 @@
           <div class="notes full">
             <div><h3>It doesn’t lose work</h3><p>I killed workers partway through 10,003 real jobs. 10,002 finished, and the last one was a job I’d set up to fail.</p></div>
             <div><h3>It’s quick</h3><p>PostgreSQL wakes the workers when there’s something to do. A new job gets picked up in about 2 ms, down from 119 on the same test machine.</p></div>
-            <div><h3>You can use it</h3><p>Download one file, start it with Docker, and run your own jobs from Node, Python or any language that speaks HTTP. It’s open source.</p></div>
+            <div><h3>You can use it</h3><p>Start it from one file and run your own jobs from Node, Python or plain HTTP. Link jobs into workflows, put them on a schedule, set limits for each app, and watch it all from a console.</p></div>
           </div>
-          <div class="links"><a href="https://github.com/amgazal/relay-queue#try-it">Get started<span class="visually-hidden">, Relay</span></a><a href="https://github.com/amgazal/relay-queue">Code<span class="visually-hidden">, Relay</span></a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md">Test results<span class="visually-hidden">, Relay</span></a></div>
+          <div class="links"><a href="/projects/relay/">How it works<span class="visually-hidden">, Relay</span></a><a href="https://github.com/amgazal/relay-queue#try-it">Get started<span class="visually-hidden">, Relay</span></a><a href="https://github.com/amgazal/relay-queue">Code<span class="visually-hidden">, Relay</span></a></div>
+        </div>
+      </section>
+
+      <section class="room" id="kernel" aria-labelledby="kernel-title">
+        <div class="wrap grid">
+          <div class="copy">
+            <h2 id="kernel-title">It worked yesterday. What changed?</h2>
+              <p class="made"><strong>What Breaks Linux</strong> follows 954,000 changes to see which came back as bugs.</p>
+            <p class="brief">On the day changes are made, a model picks out the riskiest fifth. It holds about 6 in 10 of the ones that later need a fix.</p>
+            <p class="full">Relay is built on the idea that things fail. This looks at failure on a much larger scale. When a change to Linux causes a bug, the fix usually names it, so the project keeps a record of its own mistakes.</p>
+            <p class="full">I built a model that picks out the riskiest fifth of changes on the day they’re made. That fifth holds 58 to 60% of the ones that later need a fix.</p>
+            <p class="full">Most of that is size. Just picking the biggest changes finds 55 to 57%.</p>
+            <p class="stack full">Python, scikit-learn, survival analysis, Git</p>
+            <div class="links"><a href="/projects/what-breaks-linux/">Read the analysis<span class="visually-hidden">, What Breaks Linux</span></a><a href="https://github.com/amgazal/what-breaks-linux">Code<span class="visually-hidden">, What Breaks Linux</span></a></div>
+          </div>
+          <div class="full">
+            <form class="kernel-demo" id="kernel-demo">
+              <label class="range-label" for="kernel-size">Lines changed <output id="kernel-size-out" for="kernel-size">31 to 100</output></label>
+              <input id="kernel-size" type="range" min="0" max="6" value="3" aria-valuetext="31 to 100 lines">
+              <div class="hundred" id="kernel-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="result" id="kernel-result" aria-live="polite">10 in 100 needed a fix within a year</p>
+            </form>
+            <p class="demo-note">Changes merged from 2020 to 2025. Each square is one change in a hundred.</p>
+          </div>
         </div>
       </section>
 
@@ -255,8 +283,7 @@
       <div class="wrap">
         <h2 id="more-title">A few more</h2>
         <ul class="more">
-          <li id="kernel"><h3>What Breaks Linux</h3><div><p>When a change to Linux causes a bug, the fix usually names it. I followed 954,000 changes to see which came back, and built a model that points to a fifth of them holding 6 in 10 of the ones that need a fix.</p><div class="links"><a href="/projects/what-breaks-linux/">Read the analysis<span class="visually-hidden">, What Breaks Linux</span></a><a href="https://github.com/amgazal/what-breaks-linux">Code<span class="visually-hidden">, What Breaks Linux</span></a></div></div></li>
-          <li><h3>AI Tweet Detection</h3><div><p>A team project through AI4ALL. I trained the Random Forest model, which told human tweets from AI ones about 82% of the time.</p><div class="links"><a href="https://github.com/amgazal/Machine-Learning-project-22D">Code<span class="visually-hidden">, AI Tweet Detection</span></a><a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app">Demo (slow to wake up)<span class="visually-hidden">, AI Tweet Detection</span></a></div></div></li>
+          <li><h3>AI Tweet Detection</h3><div><p>A team project through AI4ALL. I trained the Random Forest, which scored 82%. Then we found it had partly learned to spot election tweets instead of AI ones: it got 98% on one source and 76% on the other.</p><div class="links"><a href="https://github.com/amgazal/Machine-Learning-project-22D">Code<span class="visually-hidden">, AI Tweet Detection</span></a><a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app">Demo (slow to wake up)<span class="visually-hidden">, AI Tweet Detection</span></a></div></div></li>
           <li><h3>Future Civilizations Society</h3><div><p>A Cornell club whose website I build and keep up to date as conference speakers and schedules change.</p><div class="links"><a href="https://futurecivilizations.com/">Live site<span class="visually-hidden">, Future Civilizations Society</span></a><a href="https://github.com/amgazal/FCS">Code<span class="visually-hidden">, Future Civilizations Society</span></a></div></div></li>
         </ul>
       </div>

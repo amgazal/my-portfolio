@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resolve, by Abdallah Gazal</title>
+  <meta name="description" content="An IT help desk that asks the right questions. How a ticket survives a crash, and how it’s tested.">
+  <link rel="canonical" href="https://amgazal.com/projects/resolve/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amgazal.com/projects/resolve/">
+  <meta property="og:title" content="Resolve, by Abdallah Gazal">
+  <meta property="og:description" content="An IT help desk that asks the right questions. How a ticket survives a crash, and how it’s tested.">
+  <meta property="og:image" content="https://amgazal.com/og-image.jpg">
+  <meta property="og:image:alt" content="I notice where people get stuck, then I build something that helps.">
+  <meta property="og:site_name" content="Abdallah Gazal Portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Abdallah Gazal">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/settings.js"></script>
+  <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
+  <link rel="stylesheet" href="/projects/beyond-the-crowds/analysis.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="/">Abdallah Gazal</a>
+      <nav aria-label="Main navigation">
+        <a href="#lost">Crashes</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#tests">Tests</a>
+        <a href="#notes">Limits</a>
+      </nav>
+      <button class="display-toggle" id="display-toggle" type="button" hidden>Display</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="analysis-main wrap">
+<header class="analysis-intro">
+      <a class="back-link" href="/#resolve">Back to all projects</a>
+      <h1>Resolve</h1>
+      <p class="analysis-deck">An IT help desk that asks the right questions.</p>
+      <p>Working at a campus IT desk, I kept seeing help start with the same problem: explaining what went wrong. Resolve asks one question at a time and suggests a fix. If nothing works, a technician gets the whole history.</p>
+      <div class="project-links"><a href="https://resolve.amgazal.com/">Live demo</a><a href="https://github.com/amgazal/Resolve">View the code</a><a href="https://github.com/amgazal/Resolve/blob/main/docs/SELF_HOSTING.md">Run your own</a></div>
+      <figure class="shot"><img src="/assets/resolve-desk.webp" alt="Resolve’s ticket list for technicians, with three reports of the same Wi-Fi problem grouped at the top" width="1440" height="968"><figcaption>The technician’s side, with made-up data. When three people report the same thing within three hours, they’re grouped so one update reaches everyone.</figcaption></figure>
+    </header>
+    <section id="lost" aria-labelledby="lost-title">
+      <h2 id="lost-title">How a ticket survives a crash</h2>
+      <p>Creating a ticket also starts work in the background, which runs on <a href="/projects/relay/">Relay</a>. Those are two separate systems, so either can fail between the two steps.</p>
+      <ol class="timeline">
+        <li><strong>The ticket and a note are saved together</strong>The note says “tell Relay about this ticket.” They’re one database transaction, so there’s never one without the other.</li>
+        <li class="breaks"><strong>Relay is down</strong>The person still gets their ticket. The note waits.</li>
+        <li><strong>Relay comes back</strong>A small publisher picks up the note and submits the job, using the note’s ID as the job’s key.</li>
+        <li class="breaks"><strong>The publisher crashes before crossing the note off</strong>It will send the same note again.</li>
+        <li><strong>Relay recognizes the key</strong>It returns the job it already has, so nothing happens twice.</li>
+      </ol>
+      <p>This is called a transactional outbox. An automated test takes Relay away, creates a ticket, and checks that it’s confirmed once Relay is back.</p>
+    </section>
+    <section id="decisions" aria-labelledby="decisions-title">
+      <h2 id="decisions-title">Two more decisions</h2>
+      <h3>The database decides who sees what</h3>
+      <p>Every request runs as the signed-in person, and PostgreSQL’s row-level security applies the rules. If I make a mistake in the server, the database still won’t hand someone else’s ticket over. The cost is that access rules live in SQL, where they’re harder to read, so they have tests of their own.</p>
+      <h3>Questions have versions</h3>
+      <p>An administrator can change the questions while people are using them. Someone halfway through keeps the version they started with. A draft can’t be published if it has a loop, a dead end or a question nobody can reach.</p>
+    </section>
+    <section id="tests" aria-labelledby="tests-title">
+      <h2 id="tests-title">How it’s tested</h2>
+      <p>Every change installs Resolve from nothing, the way a new user would, and sends a ticket through it in a real browser. Then it stops Relay, restarts everything, and restores a backup into an empty copy.</p>
+      <p>Other tests cover the server against a real database, the main journeys, and accessibility.</p>
+    </section>
+    <section id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">What it isn’t yet</h2>
+      <ul class="plain-list">
+        <li>No real help desk has used it. That’s the test that matters most.</li>
+        <li>Each installation serves one organization and runs as one server, which suits a department or a small college.</li>
+        <li>It doesn’t send email. Invitations are links you pass on.</li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="footer-year">2026</span> Abdallah Gazal</span><a href="/#work">Back to all projects</a></div></footer>
+</body>
+</html>

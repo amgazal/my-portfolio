@@ -2,9 +2,9 @@
 
 **[amgazal.com](https://amgazal.com)**. I notice where people get stuck, then I build something that helps, so each project here opens with the moment someone gets stuck. On the home page a line runs from that moment to what I made, with one piece out of place. Point at it and the piece goes back.
 
-It's plain HTML, CSS and JavaScript. There is no build step and nothing to install.
+It's plain HTML, CSS and JavaScript. There is no build step and nothing to install. [![Checks](https://github.com/amgazal/my-portfolio/actions/workflows/checks.yml/badge.svg)](https://github.com/amgazal/my-portfolio/actions/workflows/checks.yml)
 
-![The home page: six moments where people get stuck, each with the project that came from it](docs/home.png)
+![The home page: seven moments where people get stuck, each with the project that came from it](docs/home.png)
 
 ## Preview locally
 
@@ -25,6 +25,7 @@ Open http://localhost:8000.
   - **Resolve** uses the Wi-Fi question tree and first suggested fixes from the Resolve repository.
   - **Layer** uses the comfort offsets, activity adjustments and temperature bands from the Layer repository.
   - **What Gets Fixed** runs the study's own rules and rates, from `projects/what-gets-fixed/study.v1.json`, on whatever the visitor types. Nothing is sent anywhere.
+  - **What Breaks Linux** shows how many changes in a hundred needed a fix, by size, from the analysis.
   - **Load times** replays the 3.0 and 2.4 second measurements at real speed.
 - `assets/`: self-hosted Young Serif and Alegreya Sans fonts (SIL Open Font License), portrait and five of Layer's landscapes, credited on the page.
 - `Abdallah_Gazal_Resume.pdf`: the only resume PDF; every resume link uses this filename.
@@ -48,10 +49,20 @@ The target is WCAG 2.2, level AAA where it applies to a page like this: 7:1 text
 
 The site is deployed through GitHub Pages at https://amgazal.com.
 
+## Checks
+
+`tests/` opens every page the way a visitor would, on each push: accessibility in every look, five screen widths, links and files on this site, each interactive piece, and the page without JavaScript.
+
+```sh
+cd tests && npm ci && npx playwright install chromium && npm test
+```
+
 ## Project pages
 
-| Page | Analysis, tests and results |
+| Page | Code, tests and results |
 | --- | --- |
+| [Relay](https://amgazal.com/projects/relay/) | [relay-queue](https://github.com/amgazal/relay-queue) |
+| [Resolve](https://amgazal.com/projects/resolve/) | [Resolve](https://github.com/amgazal/Resolve) |
 | [What Gets Fixed](https://amgazal.com/projects/what-gets-fixed/) | [what-gets-fixed](https://github.com/amgazal/what-gets-fixed) |
 | [What Breaks Linux](https://amgazal.com/projects/what-breaks-linux/) | [what-breaks-linux](https://github.com/amgazal/what-breaks-linux) |
 | [Beyond the Crowds](https://amgazal.com/projects/beyond-the-crowds/) | [national-parks-visitation-analysis](https://github.com/amgazal/national-parks-visitation-analysis) |

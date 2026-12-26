@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay, by Abdallah Gazal</title>
+  <meta name="description" content="A job queue that doesn’t lose the work. How it recovers when a worker dies, and what I measured.">
+  <link rel="canonical" href="https://amgazal.com/projects/relay/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amgazal.com/projects/relay/">
+  <meta property="og:title" content="Relay, by Abdallah Gazal">
+  <meta property="og:description" content="A job queue that doesn’t lose the work. How it recovers when a worker dies, and what I measured.">
+  <meta property="og:image" content="https://amgazal.com/og-image.jpg">
+  <meta property="og:image:alt" content="I notice where people get stuck, then I build something that helps.">
+  <meta property="og:site_name" content="Abdallah Gazal Portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Abdallah Gazal">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/settings.js"></script>
+  <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
+  <link rel="stylesheet" href="/projects/beyond-the-crowds/analysis.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="/">Abdallah Gazal</a>
+      <nav aria-label="Main navigation">
+        <a href="#crash">Crashes</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#measured">Results</a>
+        <a href="#notes">Limits</a>
+      </nav>
+      <button class="display-toggle" id="display-toggle" type="button" hidden>Display</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="analysis-main wrap">
+<header class="analysis-intro">
+      <a class="back-link" href="/#relay">Back to all projects</a>
+      <h1>Relay</h1>
+      <p class="analysis-deck">A job queue that doesn’t lose the work.</p>
+      <p>Apps hand Relay work that has to finish, such as sending an email or building a report. It keeps the job, gives it to a worker, tries again if something goes wrong, and hands it to someone else if the worker dies.</p>
+      <p>I first thought about building a service that delivers webhooks. I chose the job queue underneath one because it would teach me more about how systems fail, and kept webhooks as one of the jobs it runs. I left out Kafka, Kubernetes and microservices on purpose. I wanted depth, not a list of names.</p>
+      <div class="project-links"><a href="https://github.com/amgazal/relay-queue#try-it">Try it</a><a href="https://github.com/amgazal/relay-queue">View the code</a></div>
+    </header>
+    <section id="crash" aria-labelledby="crash-title">
+      <h2 id="crash-title">What happens when a worker dies</h2>
+      <ol class="timeline">
+        <li><strong>A worker claims the job</strong>PostgreSQL marks it as running for the next 30 seconds and gives this claim its own token. While the worker is alive, it keeps renewing the claim.</li>
+        <li class="breaks"><strong>The worker dies halfway</strong>It can’t tell anyone. The renewals just stop.</li>
+        <li><strong>The claim runs out</strong>Another worker notices, closes the failed attempt and puts the job back in line after a short wait.</li>
+        <li><strong>Someone else finishes it</strong>The new claim has a new token, so the job’s history shows both attempts.</li>
+        <li><strong>The first worker comes back</strong>It may only have been frozen, and now it tries to save its result. Its token is out of date, so PostgreSQL refuses.</li>
+      </ol>
+      <p>I tested this by killing workers partway through 10,003 jobs. 10,002 finished, and the last was a job set up to fail.</p>
+    </section>
+    <section id="decisions" aria-labelledby="decisions-title">
+      <h2 id="decisions-title">Three decisions</h2>
+      <h3>PostgreSQL is the queue</h3>
+      <p>Most apps already have a database, so there’s nothing new to run, and a job’s state and history always change together. Workers claim with <code>FOR UPDATE SKIP LOCKED</code>: if someone else is already taking a job, a worker skips it instead of waiting. The cost is that every claim is a database write, so the database sets the speed limit.</p>
+      <h3>At least once, and it says so</h3>
+      <p>A worker can send an email and die before telling Relay. Nothing on Relay’s side can tell that apart from never sending it, so the job runs again. Relay gives each job an ID that stays the same, so whoever receives the work can spot a repeat. When I killed a worker in the middle of a webhook, it was sent twice and recorded once.</p>
+      <h3>Wake workers up, but don’t shout</h3>
+      <p>Workers used to ask for work every 250 ms. Now the database wakes them, which cut the usual wait from 119 ms to about 2. My first version announced every job, and large bursts got slower, because PostgreSQL makes those announcements take turns. Now only the first waiting job is announced, and each worker that finds work wakes the next.</p>
+    </section>
+    <section id="measured" aria-labelledby="measured-title">
+      <h2 id="measured-title">What I measured</h2>
+      <section class="table-scroll" aria-label="Load tests" tabindex="0"><table><caption>Four workers with four slots each, on a small shared machine</caption><thead><tr><th scope="col">Test</th><th scope="col">Finished each second</th><th scope="col">Usual time to finish</th></tr></thead><tbody><tr><th scope="row">Steady work for ten minutes, 120,000 jobs of 50 ms</th><td>200, all of them</td><td>54 ms</td></tr><tr><th scope="row">A burst of 5,000 empty jobs</th><td>557</td><td>19 ms</td></tr><tr><th scope="row">The same burst on Relay’s first version</th><td>816</td><td>19 ms</td></tr></tbody></table></section>
+      <h3>The test that caught a mistake</h3>
+      <p>Relay gained a lot after the first version, so I ran old and new on the same machine. The new one was 41% slower, and in a burst the usual job waited 2.2 seconds. Every claim was locking its whole app until the change reached the disk, so the 16 slots were starting jobs in single file.</p>
+      <p>That lock is only needed when an app has a limit to count against. Without one, workers now go side by side, and the wait is back to 19 ms. Bursts still finish about a third fewer jobs a second than the first version, because each job is now checked for keys, limits and dependencies. The comparison now runs whenever the queue’s code changes.</p>
+
+      <h3>Protecting a quiet app from a busy one</h3>
+      <p>When one app fills the queue, everyone else waits. Capping the busy app cut the quiet one’s slowest waits (p95) from 2,042 ms to 468. It also cut total throughput by 27%, because slots sat empty. So the cap is there, and it’s off until someone wants that trade.</p>
+      <p class="source-note"><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md">Methods and every result</a></p>
+    </section>
+    <section id="around" aria-labelledby="around-title">
+      <h2 id="around-title">Around the queue</h2>
+      <p>Jobs can depend on each other. If one fails, only the jobs after it are held, and a retry carries on from there. The console shows which chain of jobs decided how long the whole thing took.</p>
+      <figure class="shot"><img src="/assets/relay-console.webp" alt="A finished workflow in Relay’s console: jobs drawn as connected boxes, with the slowest chain highlighted" width="1440" height="720" loading="lazy"><figcaption>A finished workflow, with its slowest chain highlighted.</figcaption></figure>
+      <p>Each app has its own keys, limits and history. There are clients for JavaScript and Python, and anything else can use plain HTTP.</p>
+    </section>
+    <section id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">What it isn’t yet</h2>
+      <ul class="plain-list">
+        <li>It hasn’t had an outside security audit.</li>
+        <li>Its only user so far is my own help desk, <a href="/projects/resolve/">Resolve</a>.</li>
+        <li>It runs on one PostgreSQL server. If that’s down, submitting jobs stops until it’s back.</li>
+        <li>The clients install from GitHub, not from npm or PyPI.</li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="footer-year">2026</span> Abdallah Gazal</span><a href="/#work">Back to all projects</a></div></footer>
+</body>
+</html>

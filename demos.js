@@ -342,6 +342,23 @@
     form.addEventListener('submit', event => event.preventDefault());
   }
 
+  /* What Breaks Linux: how often changes of each size needed a fix within a year. */
+  function kernel() {
+    const size = $('kernel-size');
+    const rates = [['0 to 3', 1.7], ['4 to 10', 2.7], ['11 to 30', 5.2], ['31 to 100', 10.2], ['101 to 300', 19.2], ['301 to 1,000', 29.1], ['More than 1,000', 32.5]];
+    const dots = [...$('kernel-dots').children];
+    size.addEventListener('input', () => {
+      const [label, rate] = rates[size.value];
+      const count = Math.round(rate);
+      $('kernel-size-out').textContent = label;
+      size.setAttribute('aria-valuetext', `${label} lines`);
+      dots.forEach((dot, i) => dot.classList.toggle('on', i < count));
+      $('kernel-result').textContent = `${count} in 100 needed a fix within a year`;
+    });
+    size.dispatchEvent(new Event('input'));
+    $('kernel-demo').addEventListener('submit', event => event.preventDefault());
+  }
+
   /* Donyma: both load times, played back in real time. */
   function race() {
     const button = $('race-play');
@@ -357,7 +374,7 @@
   }
 
   // Project pages carry only their own piece.
-  const pieces = { 'relay-board': relay, 'resolve-demo': resolve, 'layer-demo': layer, 'fixed-demo': fixed, 'race-play': race };
+  const pieces = { 'relay-board': relay, 'resolve-demo': resolve, 'layer-demo': layer, 'fixed-demo': fixed, 'kernel-demo': kernel, 'race-play': race };
   Object.entries(pieces).filter(([id]) => $(id)).forEach(([, start]) => {
     try { start(); } catch (error) { console.error(error); }
   });
