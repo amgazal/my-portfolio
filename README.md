@@ -13,6 +13,7 @@ Open http://localhost:8000.
 ## Structure
 
 - `index.html`: home page content and metadata. It reads fully without JavaScript.
+- `settings.js`: a visitor's page settings, applied before the first paint.
 - `styles.css`: shared colors, type and layout in light and dark. One palette throughout: neutral grounds, a single navy accent, and orange only for failure. Projects alternate between the two grounds. All spacing comes from one scale (8, 16, 24, 32, 48, 64, 96), and text keeps at least 7:1 contrast (WCAG AAA).
 - `script.js`: shared theme preference and section navigation.
 - `demos.js`: the home page interactions, each independent of the others.
@@ -25,7 +26,21 @@ Open http://localhost:8000.
 - `Abdallah_Gazal_Resume.pdf`: the only resume PDF; every resume link uses this filename.
 - `CNAME`: custom domain.
 
-The theme follows the system until a visitor uses the switch in the header. With reduced motion on, the Relay model waits for Start and moves in steps.
+### Visitors set the page up
+
+The sentence near the top of the home page lets a visitor choose the full or short version, light, dark or high-contrast colors, the text size and spacing, and whether anything moves. `settings.js` runs before the first paint and puts the choices on `<html>`; the "Settings" section of `styles.css` has the rules. Choices are kept in the browser and apply to every page.
+
+Defaults follow the device: color scheme, contrast and reduced motion.
+
+### Motion
+
+- Nothing moves by itself. The Relay model waits for Start, and the project drawings move once when someone points at or tabs to them.
+- With motion set to never, or reduced motion on the device, nothing moves at all. The Relay model runs one event per press of Next step.
+- Nothing flashes.
+
+### Accessibility
+
+The target is WCAG 2.2, level AAA where it applies to a page like this: 7:1 text contrast, 3:1 for controls, 44 px targets, no loss at 320 px wide or with wider text spacing, and links that make sense on their own.
 
 The site is deployed through GitHub Pages at https://amgazal.com.
 

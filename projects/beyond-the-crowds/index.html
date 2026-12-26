@@ -19,14 +19,7 @@
   <meta name="author" content="Abdallah Gazal">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script>
-    // Apply preference before paint; storage may be unavailable in private contexts.
-    (() => {
-      let theme;
-      try { theme = localStorage.getItem('portfolio-theme'); } catch (_) {}
-      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    })();
-  </script>
+  <script src="/settings.js"></script>
   <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
@@ -55,7 +48,7 @@
           <p class="analysis-deck">Why do some national parks draw so many more visits than others?</p>
           <p>I enjoy visiting parks to observe nature. While staying with my aunt in the Bronx, I noticed how much park activity varied between the places I walked or took the bus to. I wanted to understand what might be behind those differences.</p>
           <p class="annotation">Those were often NYC municipal parks. This analysis looks at National Park Service units nationwide. It’s a different set of parks with the same question.</p>
-          <div class="project-links"><a href="https://github.com/amgazal/national-parks-visitation-analysis" target="_blank" rel="noopener noreferrer">View the analysis on GitHub</a></div>
+          <div class="project-links"><a href="https://github.com/amgazal/national-parks-visitation-analysis">View the analysis on GitHub</a></div>
         </header>
         <p id="load-error" class="annotation" hidden>Interactive charts could not load. The findings and data tables below remain available.</p>
         <noscript><p class="annotation">Enable JavaScript to explore the charts. All findings and data tables are available below.</p></noscript>
@@ -124,10 +117,10 @@
           <h3 class="notes-subtitle">What the counts leave out</h3>
           <p>Recreation visits are not unique visitors, and annual totals cannot tell us how crowded a trail feels on a particular day. Reporting methods and coverage change; current metadata also misses some reporting codes.</p>
           <p>Nearby population, accessibility, acreage, and historical designation changes remain unresolved. Local entrance counts, trail use, and visitor experience would be needed before suggesting staffing or access changes.</p>
-          <div class="project-links"><a href="https://github.com/amgazal/national-parks-visitation-analysis/blob/main/reports/findings.md" target="_blank" rel="noopener noreferrer">Methods &amp; limitations</a><a href="data.v1.json" download>Download chart data</a></div>
-          <p class="source-note">Source: <a href="https://catalog.data.gov/dataset/nps-visitor-use-statistics-data-package-2025" target="_blank" rel="noopener noreferrer">NPS Visitor Use Statistics, 2025</a>, with current NPS API metadata. Analysis snapshot: October 2026, commit <a href="https://github.com/amgazal/national-parks-visitation-analysis/tree/5f5bb2fe9fbf08d8a866f92c79e26dae2dac1f22" target="_blank" rel="noopener noreferrer">5f5bb2f</a>. Four negative monthly records are quarantined and 15 partial unit-years flagged; historic totals sum available valid observations.</p>
+          <div class="project-links"><a href="https://github.com/amgazal/national-parks-visitation-analysis/blob/main/reports/findings.md">Methods &amp; limitations</a><a href="data.v1.json" download>Download chart data</a></div>
+          <p class="source-note">Source: <a href="https://catalog.data.gov/dataset/nps-visitor-use-statistics-data-package-2025">NPS Visitor Use Statistics, 2025</a>, with current NPS API metadata. Analysis snapshot: October 2026, commit <a href="https://github.com/amgazal/national-parks-visitation-analysis/tree/5f5bb2fe9fbf08d8a866f92c79e26dae2dac1f22">5f5bb2f</a>. Four negative monthly records are quarantined and 15 partial unit-years flagged; historic totals sum available valid observations.</p>
         </section>
       </main>
-      <footer><div class="wrap">© <span id="footer-year">2026</span> Abdallah Gazal. <a href="/#work">Back to all projects</a></div></footer>
+      <footer><div class="wrap"><span>© <span id="footer-year">2026</span> Abdallah Gazal</span><a href="/#work">Back to all projects</a></div></footer>
 </body>
 </html>

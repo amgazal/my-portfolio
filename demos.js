@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = () => document.documentElement.dataset.motion;
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -71,7 +71,7 @@
     }
     function crash(w) {
       if (w.state !== 'working') return;
-      if (!running) play();
+      if (!running && motion() !== 'never') play();
       w.state = 'crashed';
       w.stopped = w.elapsed / w.length;
       w.elapsed = 0;
@@ -92,7 +92,6 @@
         drawQueue();
       } else if (w.state === 'working') {
         let done = Math.min(w.elapsed / w.length, 1);
-        if (calm.matches) done = Math.floor(done * 3) / 3;
         w.tile.style.transform = `translateX(${done * w.width}px)`;
         if (w.elapsed < w.length) return;
         finished += 1;
@@ -116,7 +115,7 @@
         w.elapsed = 0;
         w.words.textContent = 'Back in line';
       } else if (w.state === 'returning') {
-        const progress = calm.matches ? 1 : Math.min(w.elapsed / RETURN, 1);
+        const progress = Math.min(w.elapsed / RETURN, 1);
         w.tile.style.transform = `translateX(${w.stopped * w.width * (1 - progress) - progress * 60}px)`;
         if (w.elapsed < RETURN) return;
         queue.unshift({ number: w.job.number, retry: true });
@@ -146,17 +145,39 @@
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
-    function play() { running = true; started = true; toggle.textContent = 'Pause'; loop(); }
-    function pause() { running = false; toggle.textContent = started ? 'Resume' : 'Start'; loop(); }
+    function label() {
+      toggle.textContent = finished === TOTAL ? 'Run it again'
+        : motion() === 'never' ? 'Next step'
+        : running ? 'Pause' : started ? 'Resume' : 'Start';
+    }
+    function play() { running = true; started = true; label(); loop(); }
+    function pause() { running = false; label(); loop(); }
     function end() {
       running = false;
-      toggle.textContent = 'Run it again';
+      label();
       live.textContent = `All ${TOTAL} jobs finished.`;
       workers.forEach(w => { if (w.state !== 'working') { w.state = 'idle'; w.job = null; } paint(w); });
     }
+    // Without motion the same model runs one event at a time: each press jumps to the next change.
+    const now = () => `${finished}:${workers.map(w => w.state).join()}`;
+    function advance() {
+      const before = now();
+      for (let t = 0; t < 8000 && now() === before; t += 40) workers.forEach(w => step(w, 40));
+      live.textContent = tally.textContent;
+    }
     toggle.addEventListener('click', () => {
-      if (finished === TOTAL) reset();
-      if (running) pause(); else play();
+      if (finished === TOTAL) { reset(); if (motion() === 'never') { label(); return; } }
+      if (motion() === 'never') advance();
+      else if (running) pause(); else play();
+    });
+    let was = motion();
+    addEventListener('settings', () => {
+      const turnedOn = motion() === 'auto' && was !== 'auto';
+      was = motion();
+      if (turnedOn && finished < TOTAL) play();
+      else if (motion() !== 'auto' && running) pause();
+      else label();
+      measure();
     });
 
     board.hidden = false;
@@ -164,9 +185,12 @@
     measure();
     addEventListener('resize', measure);
     document.fonts?.ready.then(measure);
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; loop(); }).observe(board);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; measure(); loop(); }).observe(board);
     reset();
-    if (calm.matches) pause(); else play();
+    // Open partway through a run, so the board explains itself before anything moves.
+    for (let t = 0; t < 14000; t += 40) workers.forEach(w => step(w, 40));
+    live.textContent = '';
+    if (motion() === 'auto') play(); else label();
   }
 
   /* Resolve: the Wi-Fi tree and first suggested fix, from the Resolve repository. */

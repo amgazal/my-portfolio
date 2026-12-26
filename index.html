@@ -19,14 +19,7 @@
   <meta name="author" content="Abdallah Gazal">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script>
-    // Apply preference before paint; storage may be unavailable in private contexts.
-    (() => {
-      let theme;
-      try { theme = localStorage.getItem('portfolio-theme'); } catch (_) {}
-      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    })();
-  </script>
+  <script src="/settings.js"></script>
   <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
@@ -57,20 +50,28 @@
           <h1 id="hello">Hi, I’m Abdallah. I build software around the people using it.</h1>
           <p class="lead">I’m a software engineer studying Information Science at Cornell, and I work at a campus IT desk. A lot of what I build starts with something I’ve seen confuse people, including me.</p>
           <div class="actions">
-            <a class="button" href="/Abdallah_Gazal_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            <a class="button" href="/Abdallah_Gazal_Resume.pdf">Resume</a>
             <a href="mailto:amg526@cornell.edu">Email</a>
-            <a href="https://github.com/amgazal" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/abdallah-m-gazal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/amgazal">GitHub</a>
+            <a href="https://www.linkedin.com/in/abdallah-m-gazal">LinkedIn</a>
           </div>
         </div>
         <img src="/assets/portrait.webp" alt="Abdallah Gazal" width="480" height="522">
       </div>
+      <form class="setup" id="setup" aria-labelledby="setup-title" hidden>
+        <div class="wrap">
+          <h2 class="setup-title" id="setup-title">That includes this page. Set it up how you like.</h2>
+          <p class="setup-sentence">Show me <span class="pick"><select name="version" aria-label="How much to show"><option value="full">the full story</option><option value="short">the short version</option></select></span> in <span class="pick"><select name="theme" aria-label="Colors"><option value="light">light</option><option value="dark">dark</option><option value="contrast">high-contrast</option></select></span> colors with <span class="pick"><select name="text" aria-label="Text"><option value="regular">regular</option><option value="large">large</option><option value="larger">extra large</option><option value="spaced">widely spaced</option></select></span> text, and let things move <span class="pick"><select name="motion" aria-label="When things can move"><option value="use">only when I use them</option><option value="auto">on their own</option><option value="never">never</option></select></span>.</p>
+          <p class="setup-note"><span>The page changes as you choose and remembers it next time. Nothing here ever flashes.</span> <button class="text-button" id="setup-reset" type="button" hidden>Put it back</button></p>
+          <p class="visually-hidden" id="setup-live" role="status"></p>
+        </div>
+      </form>
       <nav class="doors" aria-label="Projects"><div class="wrap">
-        <a class="door" href="#relay"><strong>Relay</strong><span>Keeps work going when a server crashes</span></a>
-        <a class="door" href="#resolve"><strong>Resolve</strong><span>Finds the cause of an IT problem</span></a>
-        <a class="door" href="#layer"><strong>Layer</strong><span>Tells you what to wear on campus</span></a>
-        <a class="door" href="#kernel"><strong>What Breaks Linux</strong><span>Which code changes come back as bugs</span></a>
-        <a class="door" href="#beyond-the-crowds"><strong>Beyond the Crowds</strong><span>Forecasts for the national parks</span></a>
+        <a class="door" href="#relay"><svg class="art art-relay" viewBox="0 0 160 72" aria-hidden="true" focusable="false"><rect x="2" y="24" width="24" height="24" rx="3"/><rect x="34" y="24" width="24" height="24" rx="3"/><rect x="66" y="24" width="24" height="24" rx="3" class="falls"/><rect x="98" y="24" width="24" height="24" rx="3"/><rect x="130" y="24" width="24" height="24" rx="3"/></svg><strong>Relay</strong><span>Keeps work going when a server crashes</span></a>
+        <a class="door" href="#resolve"><svg class="art art-resolve" viewBox="0 0 160 72" aria-hidden="true" focusable="false"><path class="quiet" d="M8 36H52L76 14H152M52 36L76 58H112"/><path class="draw" pathLength="1" d="M8 36H52L76 58H112L134 36H152"/><circle cx="8" cy="36" r="6"/><circle cx="152" cy="36" r="6"/></svg><strong>Resolve</strong><span>Finds the cause of an IT problem</span></a>
+        <a class="door" href="#layer"><svg class="art art-layer" viewBox="0 0 160 72" aria-hidden="true" focusable="false"><path class="l3" d="M80 40L146 52L80 64L14 52Z"/><path class="l2" d="M80 24L146 36L80 48L14 36Z"/><path class="l1" d="M80 8L146 20L80 32L14 20Z"/></svg><strong>Layer</strong><span>Tells you what to wear on campus</span></a>
+        <a class="door" href="#kernel"><svg class="art art-kernel" viewBox="0 0 160 72" aria-hidden="true" focusable="false"><rect x="2.0" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="9.9" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="17.8" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="25.7" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="33.6" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="41.5" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="49.4" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="57.3" y="10.0" width="5.4" height="5.4" rx="1" class="hit"/><rect x="65.2" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="73.1" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="81.0" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="88.9" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="96.8" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="104.7" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="112.6" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="120.5" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="128.4" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="136.3" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="144.2" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="152.1" y="10.0" width="5.4" height="5.4" rx="1"/><rect x="2.0" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="9.9" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="17.8" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="25.7" y="20.4" width="5.4" height="5.4" rx="1" class="hit"/><rect x="33.6" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="41.5" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="49.4" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="57.3" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="65.2" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="73.1" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="81.0" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="88.9" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="96.8" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="104.7" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="112.6" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="120.5" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="128.4" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="136.3" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="144.2" y="20.4" width="5.4" height="5.4" rx="1" class="hit"/><rect x="152.1" y="20.4" width="5.4" height="5.4" rx="1"/><rect x="2.0" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="9.9" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="17.8" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="25.7" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="33.6" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="41.5" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="49.4" y="30.8" width="5.4" height="5.4" rx="1" class="hit"/><rect x="57.3" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="65.2" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="73.1" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="81.0" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="88.9" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="96.8" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="104.7" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="112.6" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="120.5" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="128.4" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="136.3" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="144.2" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="152.1" y="30.8" width="5.4" height="5.4" rx="1"/><rect x="2.0" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="9.9" y="41.2" width="5.4" height="5.4" rx="1" class="hit"/><rect x="17.8" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="25.7" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="33.6" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="41.5" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="49.4" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="57.3" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="65.2" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="73.1" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="81.0" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="88.9" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="96.8" y="41.2" width="5.4" height="5.4" rx="1" class="hit"/><rect x="104.7" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="112.6" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="120.5" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="128.4" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="136.3" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="144.2" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="152.1" y="41.2" width="5.4" height="5.4" rx="1"/><rect x="2.0" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="9.9" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="17.8" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="25.7" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="33.6" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="41.5" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="49.4" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="57.3" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="65.2" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="73.1" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="81.0" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="88.9" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="96.8" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="104.7" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="112.6" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="120.5" y="51.6" width="5.4" height="5.4" rx="1" class="hit"/><rect x="128.4" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="136.3" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="144.2" y="51.6" width="5.4" height="5.4" rx="1"/><rect x="152.1" y="51.6" width="5.4" height="5.4" rx="1"/></svg><strong>What Breaks Linux</strong><span>Which code changes come back as bugs</span></a>
+        <a class="door" href="#beyond-the-crowds"><svg class="art art-beyond-the-crowds" viewBox="0 0 160 72" aria-hidden="true" focusable="false"><path class="draw" pathLength="1" d="M2.0 63.7L5.4 56.9L8.8 48.6L12.2 45.7L15.6 46.3L19.0 44.0L22.4 37.3L25.7 29.3L29.1 26.5L32.5 28.7L35.9 34.6L39.3 40.9L42.7 35.3L46.1 32.2L49.5 32.9L52.9 35.0L56.3 34.5L59.6 36.3L63.0 31.9L66.4 26.7L69.8 26.6L73.2 27.1L76.6 29.8L80.0 31.0L83.4 36.1L86.8 31.2L90.2 32.7L93.6 33.1L97.0 31.8L100.4 32.1L103.7 27.2L107.1 29.2L110.5 30.3L113.9 28.5L117.3 32.7L120.7 24.0L124.1 17.4L127.5 6.6L130.9 6.6L134.3 12.4L137.6 8.2L141.0 49.3L144.4 22.0L147.8 15.2L151.2 9.1L154.6 6.2L158.0 10.2"/></svg><strong>Beyond the Crowds</strong><span>Forecasts for the national parks</span></a>
       </div></nav>
     </section>
 
@@ -80,22 +81,23 @@
           <div class="room-head">
             <div>
               <h2 id="relay-title">Relay</h2>
-              <p class="lead">A background job queue in Go and PostgreSQL. I built it to handle work reliably even when workers crash. Crash one below and watch what happens to its job.</p>
+              <p class="lead brief">A background job queue in Go and PostgreSQL. I killed its workers partway through 10,003 real jobs, and every one was accounted for.</p>
+            <p class="lead full">A background job queue in Go and PostgreSQL. I built it to handle work reliably even when workers crash. Crash one below and watch what happens to its job.</p>
             </div>
-            <button class="button button-small" id="relay-toggle" type="button" hidden>Pause</button>
+            <button class="button button-small full" id="relay-toggle" type="button" hidden>Pause</button>
           </div>
-          <div class="relay-board" id="relay-board" hidden>
+          <div class="relay-board full" id="relay-board" hidden>
             <div class="queue-side"><p class="board-title">Next</p><div class="queue" id="relay-queue" aria-hidden="true"></div></div>
             <div><p class="board-title">Workers</p><div class="lanes" id="relay-lanes"></div></div>
             <div class="finished"><p class="board-title">Finished jobs, in order</p><div class="ledger" id="relay-ledger" aria-hidden="true"></div><p class="tally" id="relay-tally"></p></div>
           </div>
           <p class="visually-hidden" id="relay-live" aria-live="polite"></p>
-          <div class="notes">
+          <div class="notes full">
             <div><h3>It doesn’t lose work</h3><p>I killed workers partway through 10,003 real jobs. 10,002 finished, and the last one was a job I’d set up to fail.</p></div>
             <div><h3>It’s quick</h3><p>PostgreSQL wakes the workers when there’s something to do. A new job gets picked up in about 2 ms, down from 119 on the same test machine.</p></div>
             <div><h3>You can use it</h3><p>Start it with one Docker command, then run your own jobs in Node, Python or Go. It’s open source, and Resolve below runs on it.</p></div>
           </div>
-          <div class="links"><a href="https://github.com/amgazal/relay-queue#use-it-in-your-app" target="_blank" rel="noopener noreferrer">Get started</a><a href="https://github.com/amgazal/relay-queue" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Test results</a></div>
+          <div class="links"><a href="https://github.com/amgazal/relay-queue#use-it-in-your-app">Get started<span class="visually-hidden">, Relay</span></a><a href="https://github.com/amgazal/relay-queue">Code<span class="visually-hidden">, Relay</span></a><a href="https://github.com/amgazal/relay-queue/blob/main/docs/BENCHMARKS.md">Test results<span class="visually-hidden">, Relay</span></a></div>
         </div>
       </section>
 
@@ -103,13 +105,14 @@
         <div class="wrap grid">
           <div class="copy">
             <h2 id="resolve-title">Resolve</h2>
-            <p class="lead">Working at an IT desk, I kept seeing help start with the same problem: explaining what went wrong.</p>
-            <p>Resolve asks one question at a time and suggests fixes. If nothing works, a technician gets the whole history, so nobody has to explain it twice.</p>
-            <p>A college or small company can run the whole thing on its own server. Accounts, tickets and background jobs all stay there, with my own job queue doing the work behind it.</p>
-            <p class="stack">React, TypeScript, Node.js, PostgreSQL, Docker</p>
-            <div class="links"><a href="https://resolve.amgazal.com/" target="_blank" rel="noopener noreferrer">Live demo</a><a href="https://github.com/amgazal/Resolve" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/amgazal/Resolve/blob/main/docs/SELF_HOSTING.md" target="_blank" rel="noopener noreferrer">Run your own</a></div>
+            <p class="lead brief">Finds the cause of an IT problem one question at a time, then hands a technician the whole history. A college can run it on its own server.</p>
+            <p class="lead full">Working at an IT desk, I kept seeing help start with the same problem: explaining what went wrong.</p>
+            <p class="full">Resolve asks one question at a time and suggests fixes. If nothing works, a technician gets the whole history, so nobody has to explain it twice.</p>
+            <p class="full">A college or small company can run the whole thing on its own server. Accounts, tickets and background jobs all stay there, with my own job queue doing the work behind it.</p>
+            <p class="stack full">React, TypeScript, Node.js, PostgreSQL, Docker</p>
+            <div class="links"><a href="https://resolve.amgazal.com/">Live demo<span class="visually-hidden">, Resolve</span></a><a href="https://github.com/amgazal/Resolve">Code<span class="visually-hidden">, Resolve</span></a><a href="https://github.com/amgazal/Resolve/blob/main/docs/SELF_HOSTING.md">Run your own<span class="visually-hidden">, Resolve</span></a></div>
           </div>
-          <div>
+          <div class="full">
             <div class="demo resolve-demo" id="resolve-demo">
               <div class="ask" id="resolve-ask">
                 <p class="said">“My laptop connects to Wi-Fi but websites won’t load.”</p>
@@ -127,7 +130,7 @@
       </section>
 
       <section class="room layer" id="layer" aria-labelledby="layer-title">
-        <div class="scenes" aria-hidden="true">
+        <div class="scenes full" aria-hidden="true">
           <img class="scene on" data-scene="northeast-autumn" src="/assets/layer/northeast-autumn.webp" alt="" width="1344" height="838" loading="lazy" decoding="async">
           <img class="scene" data-scene="midwest-winter" data-src="/assets/layer/midwest-winter.webp" alt="" width="1344" height="885" decoding="async">
           <img class="scene" data-scene="plains-spring" data-src="/assets/layer/plains-spring.webp" alt="" width="1184" height="887" decoding="async">
@@ -137,13 +140,14 @@
         <div class="wrap grid">
           <div class="copy card">
             <h2 id="layer-title">Layer</h2>
-            <p class="lead">I started Layer after realizing that the temperature alone doesn’t tell you what the weather will feel like.</p>
-            <p>You tell it whether you usually run cold or warm and what you’re heading out to do, and it tells you what to wear. Rate it later and it adjusts.</p>
-            <p>It started out just for Cornell and now covers about 3,100 colleges across the US, each with scenery from its own region and season.</p>
-            <p class="stack">React, JavaScript, PostgreSQL, Supabase</p>
-            <div class="links"><a href="https://layer.amgazal.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/Layer" target="_blank" rel="noopener noreferrer">Code</a></div>
+            <p class="lead brief">Tells you what to wear based on how the weather feels to you. It covers about 3,100 colleges across the US.</p>
+            <p class="lead full">I started Layer after realizing that the temperature alone doesn’t tell you what the weather will feel like.</p>
+            <p class="full">You tell it whether you usually run cold or warm and what you’re heading out to do, and it tells you what to wear. Rate it later and it adjusts.</p>
+            <p class="full">It started out just for Cornell and now covers about 3,100 colleges across the US, each with scenery from its own region and season.</p>
+            <p class="stack full">React, JavaScript, PostgreSQL, Supabase</p>
+            <div class="links"><a href="https://layer.amgazal.com/">Live site<span class="visually-hidden">, Layer</span></a><a href="https://github.com/amgazal/Layer">Code<span class="visually-hidden">, Layer</span></a></div>
           </div>
-          <div>
+          <div class="full">
             <div class="layer-demo" id="layer-demo">
               <form class="pane" id="layer-form">
                 <label class="range-label" for="layer-temp">Feels like <output id="layer-temp-out" for="layer-temp">50°F</output></label>
@@ -174,13 +178,14 @@
         <div class="wrap grid">
           <div class="copy">
             <h2 id="kernel-title">What Breaks Linux</h2>
-            <p class="lead">When a change to Linux causes a bug, the fix usually names it. So I followed 954,000 changes to see which ones came back.</p>
-            <p>About 7% need a fix within a year. A model that only knows what was true on the day can point to a fifth of changes that holds 6 in 10 of them, and I tested it on six years it had never seen.</p>
-            <p>2026 looks different from every year before it. The typical bug being fixed is now almost three years old, up from one.</p>
-            <p class="stack">Python, pandas, scikit-learn, survival analysis, git</p>
-            <div class="links"><a href="/projects/what-breaks-linux/">Read the analysis</a><a href="https://github.com/amgazal/my-portfolio/tree/main/projects/what-breaks-linux/analysis" target="_blank" rel="noopener noreferrer">Code</a></div>
+            <p class="lead brief">I followed 954,000 changes to Linux to see which came back as bugs. My model points to a fifth of them that holds 6 in 10 of the ones needing a fix.</p>
+            <p class="lead full">When a change to Linux causes a bug, the fix usually names it. So I followed 954,000 changes to see which ones came back.</p>
+            <p class="full">About 7% need a fix within a year. A model that only knows what was true on the day can point to a fifth of changes that holds 6 in 10 of them, and I tested it on six years it had never seen.</p>
+            <p class="full">2026 looks different from every year before it. The typical bug being fixed is now almost three years old, up from one.</p>
+            <p class="stack full">Python, pandas, scikit-learn, survival analysis, git</p>
+            <div class="links"><a href="/projects/what-breaks-linux/">Read the analysis<span class="visually-hidden">, What Breaks Linux</span></a><a href="https://github.com/amgazal/my-portfolio/tree/main/projects/what-breaks-linux/analysis">Code<span class="visually-hidden">, What Breaks Linux</span></a></div>
           </div>
-          <div>
+          <div class="full">
             <form class="kernel-demo" id="kernel-demo">
               <div>
                 <label for="kernel-area">Part of Linux</label>
@@ -200,13 +205,14 @@
         <div class="wrap grid">
           <div class="copy">
             <h2 id="parks-title">Beyond the Crowds</h2>
-            <p class="lead">While staying with my aunt in the Bronx, I noticed how much park activity varied from one place to the next. I wanted to know what was behind it.</p>
-            <p>So I went through 47 years of National Park Service records and built monthly forecasts for about 350 parks. Each one comes with a range, and the ranges hold up about 80% of the time, as they should.</p>
-            <p>By 2024 visits looked close to normal again. Then 2025 dropped further than in any of the 33 earlier periods I compared it with.</p>
-            <p class="stack">Python, pandas, DuckDB SQL, scikit-learn</p>
-            <div class="links"><a href="/projects/beyond-the-crowds/">Read the analysis</a><a href="https://github.com/amgazal/national-parks-visitation-analysis" target="_blank" rel="noopener noreferrer">Code</a></div>
+            <p class="lead brief">47 years of National Park Service records, with monthly forecasts for about 350 parks that say how sure they are.</p>
+            <p class="lead full">While staying with my aunt in the Bronx, I noticed how much park activity varied from one place to the next. I wanted to know what was behind it.</p>
+            <p class="full">So I went through 47 years of National Park Service records and built monthly forecasts for about 350 parks. Each one comes with a range, and the ranges hold up about 80% of the time, as they should.</p>
+            <p class="full">By 2024 visits looked close to normal again. Then 2025 dropped further than in any of the 33 earlier periods I compared it with.</p>
+            <p class="stack full">Python, pandas, DuckDB SQL, scikit-learn</p>
+            <div class="links"><a href="/projects/beyond-the-crowds/">Read the analysis<span class="visually-hidden">, Beyond the Crowds</span></a><a href="https://github.com/amgazal/national-parks-visitation-analysis">Code<span class="visually-hidden">, Beyond the Crowds</span></a></div>
           </div>
-          <figure class="parks-demo">
+          <figure class="parks-demo full">
             <figcaption><strong>Visits fell 27.6% in 2020 and were at 323 million in 2025</strong>Recreation visits per year. The number of reporting sites grew over this period.</figcaption>
             <svg viewBox="0 0 720 300" role="img" aria-label="Line chart of recreation visits rising from 205 million in 1979 to 323 million in 2025, with a sharp drop to 237 million in 2020">
               <line x1="0" y1="270" x2="720" y2="270"/>
@@ -224,9 +230,9 @@
       <div class="wrap">
         <h2 id="more-title">A few more</h2>
         <ul class="more">
-          <li id="bridge"><h3>Bridge</h3><div><p>Walks international students at Cornell through the steps for an internship, OPT or a campus job. It checks an offer letter for what’s missing, works out the deadlines and shows who decides each step. It grew out of how overwhelming routine forms can feel when the whole system is new to you.</p><div class="links"><a href="https://bridge-navigator.netlify.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/bridge" target="_blank" rel="noopener noreferrer">Code</a></div></div></li>
-          <li><h3>AI Tweet Detection</h3><div><p>A team project through AI4ALL. I trained the Random Forest model, which told human tweets from AI ones about 82% of the time.</p><div class="links"><a href="https://github.com/amgazal/Machine-Learning-project-22D" target="_blank" rel="noopener noreferrer">Code</a><a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app" target="_blank" rel="noopener noreferrer">Demo (slow to wake up)</a></div></div></li>
-          <li><h3>Future Civilizations Society</h3><div><p>A Cornell club whose website I build and keep up to date as conference speakers and schedules change.</p><div class="links"><a href="https://futurecivilizations.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/amgazal/FCS" target="_blank" rel="noopener noreferrer">Code</a></div></div></li>
+          <li id="bridge"><h3>Bridge</h3><div><p>Walks international students at Cornell through the steps for an internship, OPT or a campus job. It checks an offer letter for what’s missing, works out the deadlines and shows who decides each step. It grew out of how overwhelming routine forms can feel when the whole system is new to you.</p><div class="links"><a href="https://bridge-navigator.netlify.app/">Live site<span class="visually-hidden">, Bridge</span></a><a href="https://github.com/amgazal/bridge">Code<span class="visually-hidden">, Bridge</span></a></div></div></li>
+          <li><h3>AI Tweet Detection</h3><div><p>A team project through AI4ALL. I trained the Random Forest model, which told human tweets from AI ones about 82% of the time.</p><div class="links"><a href="https://github.com/amgazal/Machine-Learning-project-22D">Code<span class="visually-hidden">, AI Tweet Detection</span></a><a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app">Demo (slow to wake up)<span class="visually-hidden">, AI Tweet Detection</span></a></div></div></li>
+          <li><h3>Future Civilizations Society</h3><div><p>A Cornell club whose website I build and keep up to date as conference speakers and schedules change.</p><div class="links"><a href="https://futurecivilizations.com/">Live site<span class="visually-hidden">, Future Civilizations Society</span></a><a href="https://github.com/amgazal/FCS">Code<span class="visually-hidden">, Future Civilizations Society</span></a></div></div></li>
         </ul>
       </div>
     </section>
@@ -237,14 +243,15 @@
         <ul class="roles">
           <li><div><h3>Software Engineer Intern</h3><p class="org">Donyma Steel Complex, Kumasi, Ghana</p><p class="when">May to August 2025</p></div>
             <div>
-              <p>I worked on a portal serving more than 5,000 customers. The dashboard took 3 seconds to load, and I got it down to 2.4 with code splitting, lazy loading and React memoization.</p>
-              <div class="race">
+              <p class="brief">I cut a dashboard’s load time from 3 seconds to 2.4 and took form completion from 62% to 78%, on a portal serving more than 5,000 customers.</p>
+              <p class="full">I worked on a portal serving more than 5,000 customers. The dashboard took 3 seconds to load, and I got it down to 2.4 with code splitting, lazy loading and React memoization.</p>
+              <div class="race full">
                 <div class="race-row before"><span>Before</span><div class="race-bar"><i></i></div><span>3.0 s</span></div>
                 <div class="race-row after"><span>After</span><div class="race-bar"><i style="width:80%"></i></div><span>2.4 s</span></div>
                 <button class="text-button" id="race-play" type="button" hidden>Play both at real speed</button>
               </div>
-              <p>I also went through about 50,000 interaction events in Python to see where people were giving up. The biggest fix took form completion from 62% to 78%.</p>
-              <p>The rest was 15+ shared React components, which cut a new screen from about three days to one, and 12 data bugs that had been showing 300+ customers the wrong order details.</p>
+              <p class="full">I also went through about 50,000 interaction events in Python to see where people were giving up. The biggest fix took form completion from 62% to 78%.</p>
+              <p class="full">The rest was 15+ shared React components, which cut a new screen from about three days to one, and 12 data bugs that had been showing 300+ customers the wrong order details.</p>
             </div></li>
           <li><div><h3>IT Client Services Assistant</h3><p class="org">Cornell SC Johnson College of Business</p><p class="when">January 2026 to now</p></div><p>I help faculty and staff with laptops, software, accounts and Wi-Fi, usually 10 to 15 requests a day, and set up workstations.</p></li>
           <li><div><h3>Undergraduate Researcher</h3><p class="org">Predictable Prose, Cornell University</p><p class="when">Fall 2026</p></div><p>I annotate detective fiction for a study comparing how people and language models see plot turns coming.</p></li>
@@ -259,9 +266,10 @@
       <div class="wrap grid">
         <h2 id="about-title">About</h2>
         <div>
-          <p>I’ve spent a lot of time helping people when something isn’t working: at an IT desk, while teaching, and in customer-facing jobs. That has made me notice the small points of friction that software often ignores.</p>
-          <p>I now work across the stack, from React interfaces to APIs, PostgreSQL, authentication, testing and deployment. I’m in Ithaca, New York, and graduate in 2028.</p>
-          <p>Day to day I use TypeScript, JavaScript, Python, Go and SQL, with React and Vite on the front end and PostgreSQL and Supabase behind it. I test with Vitest and Playwright, and ship with Docker and GitHub Actions. I also know Java, pandas and scikit-learn.</p>
+          <p class="full">I’ve spent a lot of time helping people when something isn’t working: at an IT desk, while teaching, and in customer-facing jobs. That has made me notice the small points of friction that software often ignores.</p>
+          <p class="full">I now work across the stack, from React interfaces to APIs, PostgreSQL, authentication, testing and deployment. I’m in Ithaca, New York, and graduate in 2028.</p>
+          <p class="brief">I’m in Ithaca, New York, and graduate in 2028. I use TypeScript, JavaScript, Python, Go and SQL, with React and PostgreSQL.</p>
+          <p class="full">Day to day I use TypeScript, JavaScript, Python, Go and SQL, with React and Vite on the front end and PostgreSQL and Supabase behind it. I test with Vitest and Playwright, and ship with Docker and GitHub Actions. I also know Java, pandas and scikit-learn.</p>
         </div>
       </div>
     </section>
@@ -274,6 +282,6 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap">© <span id="footer-year">2026</span> Abdallah Gazal</div></footer>
+  <footer><div class="wrap"><span>© <span id="footer-year">2026</span> Abdallah Gazal</span></div></footer>
 </body>
 </html>
