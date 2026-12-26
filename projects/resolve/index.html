@@ -32,6 +32,7 @@
       <a class="site-name" href="/">Abdallah Gazal</a>
       <nav aria-label="Main navigation">
         <a href="#lost">Crashes</a>
+        <a href="#learning">Learning</a>
         <a href="#decisions">Decisions</a>
         <a href="#tests">Tests</a>
         <a href="#notes">Limits</a>
@@ -60,6 +61,12 @@
       </ol>
       <p>This is called a transactional outbox. An automated test takes Relay away, creates a ticket, and checks that it’s confirmed once Relay is back.</p>
     </section>
+    <section id="learning" aria-labelledby="learning-title">
+      <h2 id="learning-title">What the desk remembers</h2>
+      <p>At an IT desk, the same problem comes back, and the person who solved it last time may not be working today. So when a technician resolves a ticket, Resolve asks one thing: what fixed it? The requester reads the answer, and it’s already waiting on the next ticket with the same cause.</p>
+      <p>Resolve also counts how many people solved each problem without IT, and which step did it. If a step never helps, the questions need work. People who leave without saying how it went are counted on their own, not as a success.</p>
+      <figure class="shot"><img src="/assets/resolve-works.webp" alt="Resolve’s results page. 49 of 85 people fixed the problem without IT, with a bar for each kind of problem and a count for each step." width="1872" height="1158" loading="lazy"><figcaption>Made-up numbers from the demo.</figcaption></figure>
+    </section>
     <section id="decisions" aria-labelledby="decisions-title">
       <h2 id="decisions-title">Two more decisions</h2>
       <h3>The database decides who sees what</h3>
@@ -75,7 +82,7 @@
     <section id="notes" aria-labelledby="notes-title">
       <h2 id="notes-title">What it isn’t yet</h2>
       <ul class="plain-list">
-        <li>No real help desk has used it. That’s the test that matters most.</li>
+        <li>No real help desk has used it. That’s the test that matters most, and the counts above are how I’d judge it.</li>
         <li>Each installation serves one organization and runs as one server, which suits a department or a small college.</li>
         <li>It doesn’t send email. Invitations are links you pass on.</li>
       </ul>
