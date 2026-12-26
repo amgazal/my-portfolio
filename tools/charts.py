@@ -1,6 +1,6 @@
 """Write the static charts on the project pages from the analysis repositories' reports.
 
-    python3 tools/charts.py ../national-parks-visitation-analysis ../kernel-change-risk
+    python3 tools/charts.py ../national-parks-visitation-analysis ../what-breaks-linux
 
 Charts are plain SVG that take their colors from the page, so they follow the theme and need no script.
 """

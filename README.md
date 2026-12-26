@@ -46,12 +46,12 @@ The site is deployed through GitHub Pages at https://amgazal.com.
 
 ## What Breaks Linux
 
-`/projects/what-breaks-linux/` is the write-up. The analysis behind it, with its tests and results, is in `projects/what-breaks-linux/analysis`.
+`/projects/what-breaks-linux/` is the write-up. The analysis behind it, with its tests and results, is in [what-breaks-linux](https://github.com/amgazal/what-breaks-linux).
 
 `tools/charts.py` writes the static charts on both project pages from the analysis reports:
 
 ```sh
-python3 tools/charts.py ../national-parks-visitation-analysis projects/what-breaks-linux/analysis
+python3 tools/charts.py ../national-parks-visitation-analysis ../what-breaks-linux
 ```
 
 ## Beyond the Crowds
