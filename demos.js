@@ -79,6 +79,8 @@
       if (!running && motion() !== 'never') play();
       w.state = 'crashed';
       w.stopped = w.elapsed / w.length;
+      // The label goes to whichever end the stranded job isn't at.
+      w.row.classList.toggle('late', w.stopped > .5);
       w.elapsed = 0;
       cells[w.job.number - 1].className = 'cell lost';
       live.textContent = `Worker ${w.id} crashed while running job ${w.job.number}.`;
